@@ -73,6 +73,28 @@ h1{font-size:clamp(28px,4.4vw,40px);letter-spacing:-.025em;line-height:1.1;margi
 .strip div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .strip b{display:block;font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
 .strip span{font-weight:600;font-size:14px;line-height:1.35;display:block}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.method .kicker{margin:0 0 6px}
+.method h3{margin:0 0 8px;font-size:19px;letter-spacing:-.01em}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 8px;padding:0;list-style:none}
+.seats li{border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center;font-weight:700;font-size:13px;color:var(--ink);background:#f8fafc}
+.seats li span{display:block;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--blue);margin-bottom:3px}
+.seats li.agent{background:#eff6ff;border-color:#bfdbfe}
+.method .obs{font-size:13px;color:var(--mute)}
+
+.seats li,.seats li.agent{padding:0;background:none;border:0;display:flex}
+.seat{display:block;width:100%;flex:1;font:inherit;font-weight:700;font-size:13px;color:var(--ink);text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px 8px;background:#f8fafc;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.seat span{display:block;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--blue);margin-bottom:3px}
+.seat:hover{border-color:var(--blue)}
+.seats li.agent .seat{background:#eff6ff;border-color:#bfdbfe}
+.seat[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 8px 18px -10px rgba(15,23,42,.6)}
+.seat[aria-pressed="true"] span{color:#7dd3fc}
+.seat-desc{margin:0 0 8px;padding:10px 12px;background:#f8fafc;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:10px;font-size:14px;color:var(--ink2)}
+.seat-desc[hidden]{display:none}
+.method-link{display:inline-block;margin-top:12px;font-weight:700;font-size:14px;text-decoration:none;border-bottom:2px solid #bfdbfe;padding-bottom:1px}
+.method-link:hover{border-color:var(--blue)}
+.nav-link{font-weight:600;font-size:13px;color:var(--ink2);text-decoration:none;white-space:nowrap}
+.nav-link:hover{color:var(--blue)}
 /* sections */
 section{padding:30px 0}
 h2{font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 16px;display:flex;align-items:center;gap:12px}
@@ -137,8 +159,11 @@ body.classic .drawer{background:#fff;border:0;border-left:3px solid var(--line);
 body.classic .drawer summary{pointer-events:none;color:var(--ink);padding:6px 12px}
 body.classic .drawer summary::before{display:none}
 body.classic .drawer dl{padding:0 12px 4px}
-body.classic .help{grid-template-columns:1fr}
-body.classic .help li,body.classic .chips li,body.classic .earlier,body.classic .card{border:0;border-radius:0;background:none;padding-left:0;padding-right:0}
+body.classic .help,body.classic .methods{grid-template-columns:1fr}
+body.classic .seat-desc[hidden]{display:block}
+body.classic .seat{border:0;background:none;color:var(--ink);box-shadow:none;cursor:default;padding:4px 0;text-align:left}
+body.classic .seat[aria-pressed="true"] span{color:var(--blue)}
+body.classic .help li,body.classic .chips li,body.classic .earlier,body.classic .card,body.classic .seats li{border:0;border-radius:0;background:none;padding-left:0;padding-right:0}
 body.classic .chips li{padding:0}
 body.classic .chips li:not(:last-child)::after{content:" ·";margin-left:6px}
 body.classic .arrive{background:none;color:var(--ink);padding:16px 0;border-top:2px solid var(--ink);border-radius:0}
@@ -157,7 +182,9 @@ body.classic section{padding:18px 0}
  .pass-stub{border-left:0;border-top:2px dashed #cbd5e1;flex-direction:row;flex-wrap:wrap}
  .pass-stub::before,.pass-stub::after{display:none}
  .code{font-size:34px}
- .strip,.help{grid-template-columns:1fr}
+ .strip,.help,.methods{grid-template-columns:1fr}
+ .seats{grid-template-columns:1fr 1fr}
+ .nav-link{order:2;font-size:12px}
  .stop{grid-template-columns:1fr;scroll-margin-top:200px}
  .stub{border-right:0;border-bottom:2px dashed #cbd5e1;flex-direction:row;justify-content:space-between;padding:12px 18px}
  .stop-body{padding:18px}
@@ -177,6 +204,7 @@ body.classic section{padding:18px 0}
  .drawer summary::before{display:none}
  .drawer dl{display:grid}
  .help li,.chips li,.earlier,.card{border:0;background:none;padding-left:0}
+ .seat-desc[hidden]{display:block}.seat{border:1px solid #ccc;background:none;color:#000}.seat[aria-pressed="true"]{background:none;color:#000}.method-link,.nav-link{display:none}
  .arrive{background:none;color:#000;padding:10px 0;border-top:2px solid #000;border-radius:0}.arrive::after{display:none}
  .arrive h2,.arrive p{color:#333}.arrive a.btn{display:inline;border:0;padding:0;color:#000;background:none}
  .arrive .links{flex-direction:row;gap:14px}
@@ -192,6 +220,7 @@ body.classic section{padding:18px 0}
     <a class="brand" href="#top">James Clarke McConnell</a>
     <span class="pill" id="pill" role="status" aria-live="polite"><i></i><span id="pillText">MAN → BOS · Boarding</span></span>
     <span class="spacer"></span>
+    <a class="nav-link" href="./ibc.html">Interactive IBC Guide →</a>
     <button class="btn primary" id="modeBtn" type="button" aria-pressed="false">Classic / Executive Read</button>
     <button class="btn" id="printBtn" type="button">Print / Save PDF</button>
   </div>
@@ -226,7 +255,7 @@ body.classic section{padding:18px 0}
           </div>
           <h1>James Clarke McConnell</h1>
           <p class="tagline">Product Operating Model &amp; Enterprise Transformation Leader | Product Coaching | AI-Native Product Delivery</p>
-          <p class="summary">Transformation leader who builds operating models that keep running after the consultants leave. 10+ years across travel tech (Booking.com), automotive (a global luxury OEM, via North Highland), a UK research university and UK central government. Moved multi-team product delivery from quarterly cycles toward two-week cadences at two organizations, designed and delivered the Agile@Booking curriculum with AI-native tooling to 150–200 distributed teams, and developed 9 leaders and coaches who sustained the new model after the engagement. Product roots as a Senior Product Manager on one of the first UK government data science platforms, plus hands-on GenAI adoption; co-author of Intent Based Communication, a remote-first teamwork model.</p>
+          <p class="summary">Transformation leader who builds operating models that keep running after the consultants leave. 10+ years across travel tech (Booking.com), automotive (a global luxury OEM, via North Highland), a UK research university and UK central government. Moved multi-team product delivery from quarterly cycles toward two-week cadences at two organizations, designed and delivered the Agile@Booking curriculum with AI-native tooling to 150–200 distributed teams, and developed 9 leaders and coaches who sustained the new model after the engagement. Product roots as a Senior Product Manager on one of the first UK government data science platforms, plus hands-on human–agent team collaboration and AI-native product delivery; co-author of Intent Based Communication, a remote-first teamwork model.</p>
         </div>
         <div class="pass-stub">
           <div class="stub-row"><b>Status</b><span class="badge">US work authorized</span></div>
@@ -246,9 +275,39 @@ body.classic section{padding:18px 0}
       <ul class="help">
         <li><b>Product operating models:</b> how product decisions get made, how work flows to customers, and the habits that keep it running after the coach leaves.</li>
         <li><b>Product coaching and delivery:</b> outcome-based product roadmaps, Product Scorecards, release cadence, DevOps adoption and curriculum design.</li>
-        <li><b>AI-native product delivery:</b> Microsoft 365 Copilot and GenAI adoption through prompt libraries, training and champions networks.</li>
+        <li><b>AI-native product delivery:</b> human–agent team collaboration, integrating AI agents such as Claude Code into team workflows and meetings, and structured shared prompting.</li>
         <li><b>Remote-first teamwork:</b> Intent Based Communication, which I co-authored from a decade of client assignments.</li>
       </ul>
+    </section>
+
+    <section aria-labelledby="h-methods">
+      <h2 id="h-methods">Signature teamwork methods</h2>
+      <div class="methods">
+        <div class="card method">
+          <p class="kicker">Remote-first teamwork</p>
+          <h3>Intent Based Communication</h3>
+          <p>"The Remote-First Team Guide", which I co-authored from a decade of client assignments. Explicit agreements, async by default and psychological safety are at its core.</p>
+          <a class="method-link" href="./ibc.html">Explore the interactive IBC Guide &amp; Team Health Check →</a>
+        </div>
+        <div class="card method">
+          <p class="kicker">Human–agent team collaboration</p>
+          <h3>4-Seat Shared-Prompting Model</h3>
+          <p>A structured way for human teams to collaborate directly with AI agents. Four seats share the prompting, with optional observers and support, bringing AI agents into team meetings and delivery workflows as participants, not just tools.</p>
+          <ol class="seats" aria-label="Four seats. Select a seat to see its role.">
+            <li><button type="button" class="seat" id="seat-btn-1" data-seat="1" aria-pressed="true" aria-controls="seat-desc-1"><span>01</span>Prompt Writer</button></li>
+            <li><button type="button" class="seat" id="seat-btn-2" data-seat="2" aria-pressed="false" aria-controls="seat-desc-2"><span>02</span>Critique</button></li>
+            <li><button type="button" class="seat" id="seat-btn-3" data-seat="3" aria-pressed="false" aria-controls="seat-desc-3"><span>03</span>Learner</button></li>
+            <li class="agent"><button type="button" class="seat" id="seat-btn-4" data-seat="4" aria-pressed="false" aria-controls="seat-desc-4"><span>04</span>AI Agent</button></li>
+          </ol>
+          <div id="seatPanel" aria-live="polite">
+          <p class="seat-desc" id="seat-desc-1"><b>Prompt Writer.</b> Drafts and refines the prompt out loud for the group, turning the team's intent into clear instructions for the AI. Observers can follow the thinking and suggest wording or context.</p>
+          <p class="seat-desc" id="seat-desc-2"><b>Critique.</b> Challenges the prompt before it runs and the output after it comes back: missing context, hidden assumptions, quality and risk. Observers and support add a second pair of eyes.</p>
+          <p class="seat-desc" id="seat-desc-3"><b>Learner.</b> Asks the questions, follows the reasoning and captures what the team is learning, so the skill spreads beyond whoever is typing. Seats rotate so everyone gets a turn.</p>
+          <p class="seat-desc" id="seat-desc-4"><b>AI Agent.</b> The AI tool (an agent, an LLM or a coding assistant such as Claude Code) takes the assignment and returns work for the humans to review. It is a team participant whose output the other seats shape and check.</p>
+          </div>
+          <p class="obs">+ Optional observers / support</p>
+        </div>
+      </div>
     </section>
 
     <section aria-labelledby="h-comp">
@@ -266,8 +325,8 @@ body.classic section{padding:18px 0}
         <li>Executive &amp; Leadership Coaching</li>
         <li>Curriculum Design</li>
         <li>Communities of Practice</li>
-        <li>AI-Native Product Delivery</li>
-        <li>AI Adoption (Microsoft 365 Copilot, GenAI)</li>
+        <li>Human–Agent Team Collaboration</li>
+        <li>AI-Native Product Delivery (Shared Prompting, Agentic Workflows)</li>
         <li>Hybrid &amp; Remote-First Ways of Working</li>
         <li>Toyota Kata</li>
       </ul>
@@ -283,9 +342,9 @@ body.classic section{padding:18px 0}
           <p class="meta"><span>Feb 2026 – Aug 2026</span> · <span>Manchester, UK (hybrid teams across three countries)</span></p>
           <p class="ctx">Global online travel platform.</p>
           <p class="lead">Joined Booking.com's enterprise transformation to scale Agile@Booking alongside AI-native product delivery tooling.</p>
-          <ul><li>Designed and delivered Agile@Booking curriculum, paired with AI-native tooling and ways of working for product delivery, to 150–200 distributed teams across three countries in six months.</li><li>Embedded new product delivery practices into team operating rhythms and policies so the change lived in day-to-day work, not only in a classroom.</li><li>Advised senior leadership teams on sustaining the new operating model day to day.</li></ul>
+          <ul><li>Designed and delivered the Agile@Booking curriculum to 150–200 distributed teams across three countries in six months, pairing it with AI-native product delivery in which human teams collaborate directly with AI agents such as Claude Code as workflow and meeting participants.</li><li>Introduced structured paired/shared prompting across four seats (Prompt Writer, Critique, Learner and AI Agent, plus optional observers) and embedded the new practices into team operating rhythms and policies so the change lived in day-to-day work.</li><li>Advised senior leadership teams on sustaining the new operating model day to day.</li></ul>
           <details class="drawer"><summary>Mechanism built &amp; how it stuck</summary>
-            <dl><dt>Built</dt><dd>A curriculum paired with AI-native tooling and ways of working, delivered across distributed teams in three countries.</dd><dt>How it stuck</dt><dd>New practices were embedded into team operating rhythms and policies, so the change lived in day-to-day work, not only in a classroom.</dd><dt>Leadership layer</dt><dd>Advice to senior leadership teams on sustaining the new operating model day to day.</dd></dl>
+            <dl><dt>Built</dt><dd>The Agile@Booking curriculum, paired with AI-native product delivery in which human teams collaborate directly with AI agents such as Claude Code, delivered across distributed teams in three countries.</dd><dt>How it stuck</dt><dd>Structured paired/shared prompting across four seats (Prompt Writer, Critique, Learner and AI Agent, plus optional observers), with new practices embedded into team operating rhythms and policies so the change lived in day-to-day work.</dd></dl>
           </details>
         </div>
       </article>
@@ -297,9 +356,9 @@ body.classic section{padding:18px 0}
           <p class="meta"><span>2024 – Dec 2025</span> · <span>Macclesfield, UK</span></p>
           <p class="ctx">Microsoft cloud and AI consultancy.</p>
           <p class="lead">Led AI and digital adoption inside a Microsoft cloud consultancy, connecting executive briefings with hands-on team adoption.</p>
-          <ul><li>Ran executive GenAI and Copilot briefings that tied AI capabilities to business cases, generating qualified pipeline and signed client engagements.</li><li>Drove Microsoft 365 Copilot adoption across enterprise client teams, from senior sponsors to frontline teams, through prompt libraries, training and a champions network.</li><li>Built a new AI service line from scratch and stood up the firm's Data &amp; AI (Azure) business designation, opening the door to enterprise AI work.</li><li>Set go-to-market strategy and wrote technical thought leadership on emerging AI tooling.</li></ul>
+          <ul><li>Ran executive GenAI and Copilot briefings that tied AI capabilities to business cases, generating qualified pipeline and signed client engagements.</li><li>Drove Microsoft 365 Copilot adoption across enterprise client teams, from senior sponsors to frontline teams, through hands-on workflow training and a champions network.</li><li>Built a new AI service line from scratch and stood up the firm's Data &amp; AI (Azure) business designation, opening the door to enterprise AI work.</li><li>Set go-to-market strategy and wrote technical thought leadership on emerging AI tooling.</li></ul>
           <details class="drawer"><summary>Mechanism built &amp; how it stuck</summary>
-            <dl><dt>Built</dt><dd>An AI service line and the firm's Data &amp; AI (Azure) business designation, starting from nothing.</dd><dt>How it stuck</dt><dd>Adoption ran through prompt libraries, training and a champions network, so usage did not depend on one trainer.</dd><dt>Commercial link</dt><dd>Executive briefings tied AI capabilities to business cases, which opened enterprise AI work.</dd></dl>
+            <dl><dt>Built</dt><dd>An AI service line and the firm's Data &amp; AI (Azure) business designation, starting from nothing.</dd><dt>How it stuck</dt><dd>Adoption ran through hands-on workflow training and a champions network, so usage did not depend on one trainer.</dd></dl>
           </details>
         </div>
       </article>
@@ -313,7 +372,7 @@ body.classic section{padding:18px 0}
           
           <ul><li>Partnered with the CIO's leadership team to redesign the IT operating model around service ownership, shifting product teams from quarterly to two-week release cadences.</li><li>Embedded delivery workflows (automated testing, retrospectives, team working agreements) across 40+ technology teams to raise the quality bar and change how work flowed.</li><li>Built and launched a formal product delivery curriculum to standardize practices across the 40+ technology teams.</li><li>Mentored 9 emerging leaders and coaches; 1 promoted to Agile Coach, 2 moved into Product Manager roles to sustain the model.</li></ul>
           <details class="drawer"><summary>Mechanism built &amp; how it stuck</summary>
-            <dl><dt>Built</dt><dd>A service-ownership operating model with the CIO's leadership team, plus a formal product delivery curriculum.</dd><dt>How it stuck</dt><dd>Automated testing, retrospectives and team working agreements were embedded in how 40+ technology teams worked.</dd><dt>People layer</dt><dd>Nine mentees; one was promoted to Agile Coach and two moved into Product Manager roles to sustain the model.</dd></dl>
+            <dl><dt>Built</dt><dd>A service-ownership operating model with the CIO's leadership team, plus a formal product delivery curriculum.</dd><dt>How it stuck</dt><dd>Automated testing, retrospectives and team working agreements were embedded in how 40+ technology teams worked.</dd></dl>
           </details>
         </div>
       </article>
@@ -327,7 +386,7 @@ body.classic section{padding:18px 0}
           
           <ul><li>Led a team of 6 agile coaches on a multi-team product transformation, helping teams move from quarterly release cycles toward iterative two-week cadences.</li><li>Built a Product Scorecard and portfolio governance mechanism that gave leadership clear visibility of delivery flow, quality and release readiness, and streamlined release approvals.</li><li>Partnered with product and technology leaders to strengthen automated testing and delivery governance across distributed teams.</li></ul>
           <details class="drawer"><summary>Mechanism built &amp; how it stuck</summary>
-            <dl><dt>Built</dt><dd>A Product Scorecard and portfolio governance mechanism covering delivery flow, quality and release readiness.</dd><dt>How it stuck</dt><dd>Leadership saw delivery flow and release readiness in one place, and release approvals were streamlined.</dd><dt>Team layer</dt><dd>A six-coach team, working alongside product and technology leaders on automated testing and delivery governance.</dd></dl>
+            <dl><dt>Built</dt><dd>A Product Scorecard and portfolio governance mechanism covering delivery flow, quality and release readiness.</dd><dt>How it stuck</dt><dd>Leadership saw delivery flow and release readiness in one place, and release approvals were streamlined.</dd></dl>
           </details>
         </div>
       </article>
@@ -341,7 +400,7 @@ body.classic section{padding:18px 0}
           
           <ul><li>Moved 5+ cross-functional product teams from feature-list roadmaps to outcome-based product roadmaps tied to customer and business metrics, in partnership with Product Directors.</li><li>Designed and ran Agile product development bootcamps for 30+ engineers.</li><li>Founded a community of practice for 20+ product managers.</li></ul>
           <details class="drawer"><summary>Mechanism built &amp; how it stuck</summary>
-            <dl><dt>Built</dt><dd>Outcome-based product roadmaps tied to customer and business metrics, built in partnership with Product Directors.</dd><dt>How it stuck</dt><dd>A community of practice for 20+ product managers gave the practice a home beyond the teams I coached directly.</dd><dt>Capability</dt><dd>Agile product development bootcamps for 30+ engineers.</dd></dl>
+            <dl><dt>Built</dt><dd>Outcome-based product roadmaps tied to customer and business metrics, built in partnership with Product Directors.</dd><dt>How it stuck</dt><dd>A community of practice for 20+ product managers gave the practice a home beyond the teams I coached directly.</dd></dl>
           </details>
         </div>
       </article>
@@ -355,7 +414,7 @@ body.classic section{padding:18px 0}
           
           <ul><li>Partnered with the CTO, Director of Engineering &amp; Delivery and Head of Product Management to shape delivery teams and a continuous delivery framework for digital service transformation.</li><li>Helped teams adopt DevOps practices, cutting the average production release cycle from 12 weeks to 3 weeks.</li><li>Introduced Agile and Kanban and coached 3 Scrum product teams plus the IT operations team, then handed the model to permanent staff.</li></ul>
           <details class="drawer"><summary>Mechanism built &amp; how it stuck</summary>
-            <dl><dt>Built</dt><dd>A continuous delivery framework and delivery team shape, agreed with the CTO, Director of Engineering &amp; Delivery and Head of Product Management.</dd><dt>How it stuck</dt><dd>Teams were supported to self-organize, and the model was handed to permanent staff.</dd><dt>Result</dt><dd>Average production release cycle cut from 12 weeks to 3 weeks through DevOps practices.</dd></dl>
+            <dl><dt>Built</dt><dd>A continuous delivery framework and delivery team shape, agreed with the CTO, Director of Engineering &amp; Delivery and Head of Product Management.</dd><dt>How it stuck</dt><dd>Teams were supported to self-organize, and the model was handed to permanent staff.</dd></dl>
           </details>
         </div>
       </article>
@@ -369,7 +428,7 @@ body.classic section{padding:18px 0}
           
           <ul><li>Launched one of the first UK government data science platforms, taking it through a successful Government Digital Service (GDS) beta assessment and rolling it out to 300+ analysts, economists and statisticians across 3 government departments.</li><li>Coached data science and software teams into Scrum and hypothesis-driven development, and partnered with systems teams on continuous integration and deployment pipelines.</li><li>Productized data science models supporting UK trade policy analysis, serving parliamentary and policy stakeholders, and set up cross-government data-sharing partnerships.</li></ul>
           <details class="drawer"><summary>Mechanism built &amp; how it stuck</summary>
-            <dl><dt>Built</dt><dd>A data science platform that passed a GDS beta assessment and rolled out across 3 government departments.</dd><dt>How it stuck</dt><dd>Data science and software teams worked in Scrum with hypothesis-driven development, backed by continuous integration and deployment pipelines.</dd><dt>Reach</dt><dd>300+ analysts, economists and statisticians, plus cross-government data-sharing partnerships.</dd></dl>
+            <dl><dt>Built</dt><dd>A data science platform that passed a GDS beta assessment and rolled out across 3 government departments.</dd><dt>How it stuck</dt><dd>Data science and software teams worked in Scrum with hypothesis-driven development, backed by continuous integration and deployment pipelines.</dd></dl>
           </details>
         </div>
       </article>
@@ -466,6 +525,26 @@ body.classic section{padding:18px 0}
   printBtn.addEventListener("click",function(){window.print()});
   window.addEventListener("beforeprint",function(){drawers.forEach(function(x){x.setAttribute("data-was",x.open?"1":"0");x.open=true})});
   window.addEventListener("afterprint",function(){if(!b.classList.contains("classic")){drawers.forEach(function(x){x.open=x.getAttribute("data-was")==="1"})}});
+  var seatBtns=Array.prototype.slice.call(d.querySelectorAll(".seat"));
+  function selectSeat(n,focus){
+    seatBtns.forEach(function(s){
+      var on=s.getAttribute("data-seat")===String(n);
+      s.setAttribute("aria-pressed",on?"true":"false");
+      var p=d.getElementById("seat-desc-"+s.getAttribute("data-seat"));
+      if(p){if(on)p.removeAttribute("hidden");else p.setAttribute("hidden","")}
+      if(on&&focus)s.focus();
+    });
+  }
+  seatBtns.forEach(function(s,i){
+    s.addEventListener("click",function(){selectSeat(s.getAttribute("data-seat"))});
+    s.addEventListener("keydown",function(e){
+      var k=e.key,t=null;
+      if(k==="ArrowRight"||k==="ArrowDown")t=(i+1)%seatBtns.length;
+      else if(k==="ArrowLeft"||k==="ArrowUp")t=(i-1+seatBtns.length)%seatBtns.length;
+      if(t!==null){e.preventDefault();selectSeat(seatBtns[t].getAttribute("data-seat"),true)}
+    });
+  });
+  selectSeat(1);
   if(location.hash==="#classic")setClassic(true);else update();
 })();
 </script>
