@@ -106,6 +106,27 @@ h1{font-size:clamp(28px,4.4vw,40px);letter-spacing:-.025em;line-height:1.1;margi
 .problem .no{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--blue)}
 .problem h3{margin:6px 0 8px;font-size:17px;letter-spacing:-.01em;line-height:1.3}
 .problem p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.55}
+
+.seat .kind{display:block;width:max-content;margin:7px auto 0;font:700 9px/1 ui-monospace,Menlo,monospace;font-style:normal;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 7px}
+.seats li.human .seat{background:#eff6ff;border-color:#bfdbfe;color:#0f172a}
+.seats li.human .seat .kind{background:#dbeafe;color:#1e3a8a;border:1px solid #bfdbfe}
+.seats li.human .seat span{color:#1d4ed8}
+.seats li.agent .seat{background:#ecfdf5;border-color:#a7f3d0;color:#064e3b}
+.seats li.agent .seat .kind{background:#d1fae5;color:#065f46;border:1px solid #a7f3d0}
+.seats li.agent .seat span{color:#047857}
+.seats li.human .seat:hover{border-color:#1d4ed8}
+.seats li.agent .seat:hover{border-color:#047857}
+.seats li.human .seat[aria-pressed="true"]{background:#1e3a8a;border-color:#1e3a8a;color:#fff}
+.seats li.human .seat[aria-pressed="true"] span{color:#bfdbfe}
+.seats li.human .seat[aria-pressed="true"] .kind{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35)}
+.seats li.agent .seat[aria-pressed="true"]{background:#065f46;border-color:#065f46;color:#fff}
+.seats li.agent .seat[aria-pressed="true"] span{color:#a7f3d0}
+.seats li.agent .seat[aria-pressed="true"] .kind{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35)}
+.seat-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 6px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.seat-legend span{display:inline-flex;align-items:center;gap:6px}
+.seat-legend i{display:inline-block;width:12px;height:12px;border-radius:4px}
+.seat-legend .lg-h{background:#dbeafe;border:1.5px solid #1d4ed8}
+.seat-legend .lg-a{background:#d1fae5;border:1.5px solid #047857}
 /* sections */
 section{padding:30px 0}
 h2{font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 16px;display:flex;align-items:center;gap:12px}
@@ -164,6 +185,8 @@ body.classic .problem::before{display:none}
 body.classic .seat-desc[hidden]{display:block}
 body.classic .seat{border:0;background:none;color:var(--ink);box-shadow:none;cursor:default;padding:4px 0;text-align:left}
 body.classic .seat[aria-pressed="true"] span{color:var(--blue)}
+body.classic .seats li.human .seat,body.classic .seats li.agent .seat,body.classic .seats li.human .seat[aria-pressed="true"],body.classic .seats li.agent .seat[aria-pressed="true"]{background:none;border:0;color:var(--ink)}
+body.classic .seat .kind{display:inline-block;margin:0 0 0 6px}
 body.classic .help li,body.classic .chips li,body.classic .earlier,body.classic .card,body.classic .seats li{border:0;border-radius:0;background:none;padding-left:0;padding-right:0}
 body.classic .chips li{padding:0}
 body.classic .chips li:not(:last-child)::after{content:" ·";margin-left:6px}
@@ -270,27 +293,6 @@ body.classic section{padding:18px 0}
       </div>
     </div>
 
-    <section aria-labelledby="h-problems">
-      <h2 id="h-problems">3 problems I get called in to fix</h2>
-      <div class="problems">
-        <div class="problem">
-          <span class="no">01</span>
-          <h3>Delivery stuck in quarterly cycles</h3>
-          <p>Moving multi-team product organizations from slow, heavyweight release cycles to two-week cadences and continuous delivery: from 12 weeks to 3 at a UK government agency, and from quarterly to two weeks across 40+ technology teams.</p>
-        </div>
-        <div class="problem">
-          <span class="no">02</span>
-          <h3>Transformations that fade once consultants leave</h3>
-          <p>Redesigning product operating models, portfolio scorecards, working agreements and internal coaching capability so the system keeps running on its own.</p>
-        </div>
-        <div class="problem">
-          <span class="no">03</span>
-          <h3>AI tools that sit on the shelf instead of changing how teams ship</h3>
-          <p>Moving beyond solo prompting into human–agent team collaboration: integrating AI agents such as Claude Code into team workflows and meetings using structured 4-seat shared prompting.</p>
-        </div>
-      </div>
-    </section>
-
     <section aria-labelledby="h-help">
       <h2 id="h-help">What I help with</h2>
       <ul class="help">
@@ -315,17 +317,18 @@ body.classic section{padding:18px 0}
           <h3>4-Seat Shared-Prompting Model</h3>
           <p>A structured way for human teams to collaborate directly with AI agents. Four seats share the prompting, with optional observers and support, bringing AI agents into team meetings and delivery workflows as participants, not just tools.</p>
           <ol class="seats" aria-label="Four seats. Select a seat to see its role.">
-            <li><button type="button" class="seat" id="seat-btn-1" data-seat="1" aria-pressed="true" aria-controls="seat-desc-1"><span>01</span>Prompt Writer</button></li>
-            <li><button type="button" class="seat" id="seat-btn-2" data-seat="2" aria-pressed="false" aria-controls="seat-desc-2"><span>02</span>Critique</button></li>
-            <li><button type="button" class="seat" id="seat-btn-3" data-seat="3" aria-pressed="false" aria-controls="seat-desc-3"><span>03</span>Learner</button></li>
-            <li class="agent"><button type="button" class="seat" id="seat-btn-4" data-seat="4" aria-pressed="false" aria-controls="seat-desc-4"><span>04</span>AI Agent</button></li>
+            <li class="human"><button type="button" class="seat" id="seat-btn-1" data-seat="1" aria-pressed="true" aria-controls="seat-desc-1"><span>01</span>Prompt Writer<em class="kind">Human</em></button></li>
+            <li class="human"><button type="button" class="seat" id="seat-btn-2" data-seat="2" aria-pressed="false" aria-controls="seat-desc-2"><span>02</span>Critique<em class="kind">Human</em></button></li>
+            <li class="human"><button type="button" class="seat" id="seat-btn-3" data-seat="3" aria-pressed="false" aria-controls="seat-desc-3"><span>03</span>Validator / Learner<em class="kind">Human</em></button></li>
+            <li class="agent"><button type="button" class="seat" id="seat-btn-4" data-seat="4" aria-pressed="false" aria-controls="seat-desc-4"><span>04</span>AI Agent<em class="kind">AI Agent</em></button></li>
           </ol>
           <div id="seatPanel" aria-live="polite">
           <p class="seat-desc" id="seat-desc-1"><b>Prompt Writer.</b> Drafts and refines the prompt out loud for the group, turning the team's intent into clear instructions for the AI. Observers can follow the thinking and suggest wording or context.</p>
           <p class="seat-desc" id="seat-desc-2"><b>Critique.</b> Challenges the prompt before it runs and the output after it comes back: missing context, hidden assumptions, quality and risk. Observers and support add a second pair of eyes.</p>
-          <p class="seat-desc" id="seat-desc-3"><b>Learner.</b> Asks the questions, follows the reasoning and captures what the team is learning, so the skill spreads beyond whoever is typing. Seats rotate so everyone gets a turn.</p>
+          <p class="seat-desc" id="seat-desc-3"><b>Validator / Learner.</b> Validates the AI's output against reality, tests and acceptance criteria before anything ships, then captures the reusable patterns so the team's fluency compounds. Seats rotate so everyone gets a turn.</p>
           <p class="seat-desc" id="seat-desc-4"><b>AI Agent.</b> The AI tool (an agent, an LLM or a coding assistant such as Claude Code) takes the assignment and returns work for the humans to review. It is a team participant whose output the other seats shape and check.</p>
           </div>
+          <p class="seat-legend" aria-label="Seat legend"><span><i class="lg-h"></i>Human seat (3)</span><span><i class="lg-a"></i>AI Agent seat (1)</span></p>
           <p class="obs">+ Optional observers / support</p>
         </div>
       </div>
@@ -363,7 +366,7 @@ body.classic section{padding:18px 0}
           <p class="meta"><span>Feb 2026 – Aug 2026</span> · <span>Manchester, UK (hybrid teams across three countries)</span></p>
           <p class="ctx">Global online travel platform.</p>
           <p class="lead">Joined Booking.com's enterprise transformation to scale Agile@Booking alongside AI-native product delivery tooling.</p>
-          <ul><li>Designed and delivered the Agile@Booking curriculum to 150–200 distributed teams across three countries in six months, pairing it with AI-native product delivery in which human teams collaborate directly with AI agents such as Claude Code as workflow and meeting participants.</li><li>Introduced structured paired/shared prompting across four seats (Prompt Writer, Critique, Learner and AI Agent, plus optional observers) and embedded the new practices into team operating rhythms and policies so the change lived in day-to-day work.</li><li>Advised senior leadership teams on sustaining the new operating model day to day.</li></ul>
+          <ul><li>Designed and delivered the Agile@Booking curriculum to 150–200 distributed teams across three countries in six months, pairing it with AI-native product delivery in which human teams collaborate directly with AI coding and workflow agents as workflow and meeting participants.</li><li>Introduced structured paired/shared prompting across four seats (Prompt Writer, Critique, Validator / Learner and AI Agent, plus optional observers) and embedded the new practices into team operating rhythms and policies so the change lived in day-to-day work.</li><li>Advised senior leadership teams on sustaining the new operating model day to day.</li></ul>
         </div>
       </article>
 
