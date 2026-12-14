@@ -166,7 +166,11 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .arrive a.btn{background:#fff;color:var(--ink);text-align:center;text-decoration:none;display:block;border-color:#fff}
 .arrive a.btn:hover{background:var(--sky);border-color:var(--sky);color:#fff}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 40px}
+.dl-btn{display:none;align-items:center;gap:6px;font-weight:700;font-size:13px;color:#fff;background:var(--blue);border:1px solid var(--blue);border-radius:10px;padding:9px 12px;text-decoration:none;white-space:nowrap}
+.dl-btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 /* classic */
+body.classic .dl-btn{display:inline-flex}
+body.classic .kicker,body.classic .flight,body.classic section[aria-labelledby="h-help"],body.classic section[aria-labelledby="h-methods"],body.classic section[aria-labelledby="h-comp"]{display:none}
 body.classic{background:#fff}
 body.classic .route,body.classic .pill,body.classic .stub,body.classic .strip,body.classic .pass-stub,body.classic .arrow,body.classic .code small{display:none}
 body.classic .pass{display:block;box-shadow:none;border:0;border-bottom:2px solid var(--ink);border-radius:0}
@@ -207,6 +211,7 @@ body.classic section{padding:18px 0}
  .strip,.help,.methods,.problems{grid-template-columns:1fr}
  .seats{grid-template-columns:1fr 1fr}
  .nav-link{order:2;font-size:12px}
+ .dl-btn{order:2;font-size:12px;padding:9px 11px}
  .stop{grid-template-columns:1fr;scroll-margin-top:200px}
  .stub{border-right:0;border-bottom:2px dashed #cbd5e1;flex-direction:row;justify-content:space-between;padding:12px 18px}
  .stop-body{padding:18px}
@@ -217,7 +222,7 @@ body.classic section{padding:18px 0}
 @media print{
  @page{margin:14mm}
  body{background:#fff;font-size:11pt;line-height:1.45}
- .bar,.route,.skip,.stub,.strip,.pass-stub,.arrow,.btn,footer,.pill{display:none!important}
+ .bar,.route,.skip,.stub,.strip,.pass-stub,.arrow,.btn,.dl-btn,footer,.pill{display:none!important}
  .pass{display:block;box-shadow:none;border:0;border-bottom:2px solid #000;border-radius:0}.pass::before{display:none}
  .stop{display:block;border:0;border-bottom:1px solid #ccc;border-radius:0;box-shadow:none;margin:0;padding:8px 0;break-inside:avoid}
  .stop-body{padding:0}
@@ -240,6 +245,7 @@ body.classic section{padding:18px 0}
     <span class="spacer"></span>
     <a class="nav-link" href="./ibc.html">Interactive IBC Guide →</a>
     <a class="nav-link" href="./ibo.html">Interactive IBO Guide →</a>
+    <a class="dl-btn" href="./James-Clarke-McConnell-Resume.pdf" download>Download Résumé (PDF)</a>
     <button class="btn primary" id="modeBtn" type="button" aria-pressed="false">Classic / Executive Read</button>
   </div>
 </header>
@@ -401,14 +407,14 @@ body.classic section{padding:18px 0}
           <h3>Agile Coach <span class="co">— Booking.com</span></h3>
           <p class="meta"><span>Jan 2020 – Dec 2020</span> · <span>Manchester, UK</span></p>
           <p class="ctx">Manchester product and engineering teams; objective was to improve retention and build an agile, experimental culture from the grassroots among mostly fresh computer-science graduates with no training in agile or product delivery; 5+ product teams, 30+ engineers, 20+ product managers.</p>
-          <ul><li>Built and ran agile product bootcamps that gave 30+ graduate engineers the delivery and experimentation skills their degrees didn't cover.</li><li>Founded a 20+ member product management community of practice to cross-pollinate experimental practice across teams.</li><li>Co-built the Agile Team Health Assessment App, tested and promoted it through the community of practice, and launched it to 200+ teams across central technology, product and engineering.</li><li>Moved 5+ teams from feature-list roadmaps to outcome-based roadmaps tied to customer and business metrics, partnering with Product Directors.</li></ul>
+          <ul><li>Built and ran agile product bootcamps that gave 50+ graduate engineers the delivery and experimentation skills their degrees didn't cover.</li><li>Founded a 20+ member product management community of practice to cross-pollinate experimental practice across teams.</li><li>Co-built the Agile Team Health Assessment App, tested and promoted it through the community of practice, and launched it to 200+ teams across central technology, product and engineering.</li><li>Moved 5+ teams from feature-list roadmaps to outcome-based roadmaps tied to customer and business metrics, partnering with Product Directors.</li></ul>
         </div>
       </article>
 
-      <article class="stop" id="ccs" data-label="Crown Commercial Service, Cabinet Office · Jul 2019 – Dec 2019">
+      <article class="stop" id="ccs" data-label="Government Commercial Agency, Cabinet Office · Jul 2019 – Dec 2019">
         <div class="stub" aria-hidden="true"><span class="stop-no">STOP 06</span><span class="stop-date">Jul 2019 – Dec 2019</span></div>
         <div class="stop-body">
-          <h3>Senior Product Manager (Agile Delivery Consultant) <span class="co">— Crown Commercial Service, Cabinet Office (contract via Parasol)</span></h3>
+          <h3>Senior Product Manager (Agile Delivery Consultant) <span class="co">— Government Commercial Agency, Cabinet Office (contract via Parasol)</span></h3>
           <p class="meta"><span>Jul 2019 – Dec 2019</span> · <span>UK</span></p>
           <p class="ctx">Hired by the CTO, Director of Engineering &amp; Delivery and Head of Product Management to stand up continuous delivery for the Cabinet Office commercial agency's digital services.</p>
           <ul><li>Helped teams adopt DevOps practices, cutting the average production release cycle from 12 weeks to 3 weeks.</li><li>Shaped delivery teams and a continuous delivery framework for the agency's digital service transformation.</li><li>Introduced Agile and Kanban, coached 3 Scrum product teams plus the IT operations team, and handed the model to permanent staff.</li></ul>
@@ -430,8 +436,8 @@ body.classic section{padding:18px 0}
       <h2 id="h-earlier">Earlier career</h2>
       <div class="earlier">
         <div><time>Jul 2017 – Feb 2018</time><span><b>Association of Colleges</b> · Management Consultant, Digital Transformation Lead</span></div>
-        <div><time>May 2016 – Jun 2017</time><span><b>Crown Commercial Service, Cabinet Office</b> · Product Manager / Senior Product Manager, Salesforce</span></div>
-        <div><time>Jun 2014 – Apr 2016</time><span><b>Association of Colleges / AoC Jobs</b> · Product Lead (Founding Team): launched and ran eCommerce startup aocjobs.com; owned P&amp;L for the commercial venture; 90% Y2 subscription retention; 2014 and 2015 industry awards</span></div>
+        <div><time>May 2016 – Jun 2017</time><span><b>Government Commercial Agency, Cabinet Office</b> · Product Manager / Senior Product Manager, Salesforce</span></div>
+        <div><time>Jun 2014 – Apr 2016</time><span><b>Association of Colleges / AoC Jobs</b> · Product Lead (Founding Team): launched and ran eCommerce startup aocjobs.com; owned P&amp;L for the commercial venture; 90% Y2 subscription retention; Association Network Awards 2014 and Education Investor Awards 2015</span></div>
         <div><time>Apr 2013 – Feb 2014</time><span><b>The Children's Society</b> · Project Manager Scrum Master</span></div>
         <div><time>Jan 2011 – Jan 2012</time><span><b>Southwark Council</b> · Management Consultant, NHS and Adult Social Care</span></div>
         <div><time>Jun 2009 – Aug 2010</time><span><b>The Guardian</b> · Digital Project Manager</span></div>
