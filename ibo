@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intent Based Orchestration: From Your First AI Assistant to Pair Prompting, interactive | James McConnell</title>
+<meta name="description" content="An interactive guide to Intent Based Orchestration (IBO), a way of working with AI assistants and agents. Explore the five-stage model, build a ready-to-paste assistant brief for a routine workflow, run a 60-second readiness check and plan a pair prompting session.">
+<meta name="author" content="James McConnell">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ccircle cx='20' cy='32' r='7' fill='%231d4ed8'/%3E%3Ccircle cx='44' cy='20' r='7' fill='%231d4ed8'/%3E%3Ccircle cx='44' cy='44' r='7' fill='%2310b981'/%3E%3Cpath d='M26 30L38 22M26 34L38 42' stroke='%23f59e0b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://jacmcconnell.github.io/mywebsite/ibo.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Intent Based Orchestration: From Your First AI Assistant to Pair Prompting, interactive">
+<meta property="og:description" content="An interactive guide to Intent Based Orchestration (IBO), a way of working with AI assistants and agents. Explore the five-stage model, build a ready-to-paste assistant brief for a routine workflow, run a 60-second readiness check and plan a pair prompting session.">
+<meta property="og:url" content="https://jacmcconnell.github.io/mywebsite/ibo.html">
+<meta property="og:site_name" content="James McConnell">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Intent Based Orchestration: From Your First AI Assistant to Pair Prompting, interactive">
+<meta name="twitter:description" content="An interactive guide to Intent Based Orchestration (IBO), a way of working with AI assistants and agents. Explore the five-stage model, build a ready-to-paste assistant brief for a routine workflow, run a 60-second readiness check and plan a pair prompting session.">
+<style>
+
+:root{--ink:#0f172a;--ink2:#334155;--mute:#64748b;--paper:#f8fafc;--card:#ffffff;--line:#e2e8f0;--blue:#1d4ed8;--sky:#0ea5e9;--amber:#f59e0b;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{color:#1e3a8a}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.back{font-weight:700;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.back:hover{color:var(--blue)}
+.spacer{flex:1}
+.btn{font:600 13px/1 inherit;font-family:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.primary:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.nojs .js-only{display:none!important}
+.js .no-js-only{display:none}
+.tabs{position:sticky;top:56px;z-index:40;background:#f8fafc;border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:8px;padding-top:9px;padding-bottom:9px;overflow-x:auto}
+.tabs a{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--blue);background:#eff6ff;border:1px solid #bfdbfe;border-radius:999px;padding:8px 12px;white-space:nowrap;text-decoration:none}
+.tabs a i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.tabs a:hover{background:#dbeafe}
+.hero{padding:36px 0 12px}
+.pass{position:relative;display:grid;grid-template-columns:1fr 220px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 2px rgba(15,23,42,.04),0 18px 40px -18px rgba(15,23,42,.25);overflow:hidden}
+.pass::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(var(--blue),var(--sky))}
+.pass-main{padding:28px 28px 24px 34px}
+.pass-stub{position:relative;padding:28px 22px;border-left:2px dashed #cbd5e1;background:#fffbeb;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.pass-stub::before,.pass-stub::after{content:"";position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:var(--paper);border:1px solid var(--line)}
+.pass-stub::before{top:-11px}.pass-stub::after{bottom:-11px}
+.kicker{font:600 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0}
+h1{font-size:clamp(28px,4.4vw,40px);letter-spacing:-.025em;line-height:1.1;margin:10px 0 6px}
+.tagline{font-size:17px;font-weight:600;color:var(--blue);margin:0 0 14px;line-height:1.4}
+.summary{color:var(--ink2);margin:0 0 10px}
+.byline{font-size:14px;color:var(--mute);margin:0}
+.badge{display:inline-block;font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:6px;padding:6px 8px}
+.stub-row b{display:block;font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.stub-row span{font-weight:700;font-size:15px}
+section{padding:30px 0;scroll-margin-top:120px}
+h2{font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 6px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.sec-title{font-size:24px;letter-spacing:-.02em;line-height:1.25;margin:0 0 6px}
+.sec-sub{margin:0 0 18px;color:var(--ink2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+/* explorer */
+.explorer{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.diagram{padding:12px 16px}
+.diagram svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}
+.node{cursor:pointer;outline:none}
+.node rect.box{fill:#fff;stroke:#cbd5e1;stroke-width:1.5;transition:fill .15s,stroke .15s}
+.node .no{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;fill:var(--blue)}
+.node .ttl{font:700 15px -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}
+.node .sub{font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.08em;fill:var(--mute);text-transform:uppercase}
+.node:hover rect.box{stroke:var(--blue)}
+.node:focus-visible rect.box{stroke:var(--sky);stroke-width:3.5}
+.node.sel rect.box{fill:var(--ink);stroke:var(--ink)}
+.node.sel .ttl{fill:#fff}.node.sel .no{fill:#7dd3fc}.node.sel .sub{fill:#cbd5e1}
+.node.base rect.box{fill:#fffbeb;stroke:#fcd34d}
+.node.base.sel rect.box{fill:var(--ink);stroke:var(--ink)}
+.loop{fill:none;stroke:var(--amber);stroke-width:2.5;stroke-dasharray:5 6;stroke-linecap:round}
+.loop-lbl{font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:.1em;fill:#92400e}
+.up{fill:none;stroke:var(--sky);stroke-width:2.5;stroke-linecap:round}
+.up-lbl{font:600 9.5px ui-monospace,Menlo,monospace;letter-spacing:.1em;fill:var(--mute)}
+.hint{font-size:13px;color:var(--mute);text-align:center;margin:6px 0 0}
+.detail{background:#fff;border:1px solid #93c5fd;border-radius:var(--r);padding:22px 24px;box-shadow:0 12px 30px -16px rgba(29,78,216,.45)}
+.detail[hidden]{display:none}
+.detail h3{margin:6px 0 10px;font-size:22px;letter-spacing:-.015em;line-height:1.25}
+.detail h4{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#92400e;margin:18px 0 8px}
+.detail blockquote{margin:0 0 12px;padding:10px 14px;background:#eff6ff;border-left:3px solid var(--blue);border-radius:8px;font-weight:600;color:var(--ink)}
+.detail .lead{margin:0;color:var(--ink2)}
+.practices,.qs{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.practices li{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:11px 14px;display:grid;gap:2px}
+.practices b{font-size:15px}
+.practices span{color:var(--ink2);font-size:15px}
+.qs li{position:relative;padding-left:18px;color:var(--ink2);font-size:15px}
+.qs li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.obs{font-size:13px;color:var(--mute);margin:10px 0 0}
+/* health */
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.grp{border:1px solid var(--line);border-radius:var(--r);background:#fff;padding:14px 18px 6px;margin:0 0 12px;min-width:0}
+.grp legend{padding:0 8px;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);display:flex;align-items:center;gap:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.dot.as{background:var(--sky)}.dot.wa{background:var(--amber)}.dot.to{background:#16a34a}
+.sl{padding:8px 0 14px;border-top:1px dashed var(--line)}
+.grp legend+.sl{border-top:0}
+.sl label{display:block;font-weight:600;font-size:15px;line-height:1.45;color:var(--ink);margin-bottom:8px}
+.sl-row{display:flex;align-items:center;gap:12px}
+.sl input[type=range]{flex:1;min-width:0;accent-color:var(--blue);height:28px;cursor:pointer;margin:0}
+.sl output{flex:0 0 112px;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.04em;color:var(--blue);text-align:right}
+.ends{display:flex;justify-content:space-between;font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-right:124px}
+.results{position:sticky;top:112px;min-width:0;max-height:calc(100vh - 128px);overflow:auto}
+.score{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.big{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.big small{font-size:16px;color:var(--mute);font-weight:700}
+.band{font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:6px;padding:6px 8px;display:inline-block}
+.bars{display:grid;gap:10px;margin:0 0 16px;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:13px;font-weight:600}
+.bars .track{grid-column:1/-1;height:9px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.bars .fill{display:block;height:100%;border-radius:99px;background:var(--blue);transition:width .25s}
+.bars .fill.as{background:var(--sky)}.bars .fill.wa{background:var(--amber)}.bars .fill.to{background:#16a34a}
+.bars .v{font:700 12px ui-monospace,Menlo,monospace;color:var(--ink2)}
+.recs h3{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#92400e;margin:0 0 8px}
+.rec{background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.rec .tag{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.rec b{display:block;font-size:15px;margin:2px 0 4px}
+.rec p{margin:0 0 6px;font-size:14px;color:var(--ink2)}
+.rec .mon{margin:0;font-size:14px;color:var(--ink)}
+.rec .mon em{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);font-style:normal;display:block;margin-bottom:2px}
+.fine{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+/* builder */
+.bgrp{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 18px 8px;margin:0 0 12px;min-width:0}
+.bgrp h4{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin:0 0 6px}
+.opt{border:0;border-top:1px dashed var(--line);padding:10px 0 8px;margin:0;min-width:0}
+.bgrp h4+.opt{border-top:0}
+.opt legend{font-weight:700;font-size:14px;padding:0;margin-bottom:4px;float:left;width:100%}
+.opt legend+*{clear:both}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:14.5px;color:var(--ink2);cursor:pointer;line-height:1.45}
+.ck input[type=checkbox],.ck input[type=radio]{margin:4px 0 0;width:17px;height:17px;accent-color:var(--blue);flex:0 0 auto;cursor:pointer}
+.days{width:64px;font:inherit;padding:2px 6px;border:1px solid var(--line);border-radius:6px}
+.team{display:block;margin:0 0 12px}
+.team span,.tl span{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.team input,.tl input{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--ink)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding-top:4px}
+.tl{min-width:0}
+.tl span{font-size:13px;font-weight:600;color:var(--ink2)}
+.preview{position:sticky;top:112px;min-width:0}
+.preview .kicker{margin-bottom:10px}
+.preview pre{margin:0;padding:16px 18px;background:var(--ink);color:#e2e8f0;border-radius:12px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:max(240px,calc(100vh - 290px));overflow:auto}
+.copied{font-weight:700;font-size:13px;color:#15803d;align-self:center;min-height:1em}
+.btn.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.cta{margin:20px 0 48px;background:var(--ink);color:#fff;border-radius:var(--r);padding:28px 30px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.cta h2{color:#7dd3fc}.cta h2::after{background:rgba(255,255,255,.15)}
+.cta h3{font-size:24px;margin:0 0 6px;letter-spacing:-.02em}
+.cta p{margin:0;color:#cbd5e1}
+.cta .btn{background:#fff;color:var(--ink);border-color:#fff}
+.cta .btn:hover{background:var(--sky);border-color:var(--sky);color:#fff}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 40px}
+@media (max-width:860px){
+ .two{grid-template-columns:minmax(0,1fr)}
+ .results,.preview{position:static;max-height:none}
+ .preview pre{max-height:420px}
+}
+@media (max-width:768px){
+ .bar .wrap{gap:8px}
+ .back{font-size:14px}
+ .btn{padding:9px 11px;font-size:12px}
+ .tabs{top:56px}
+ .pass{grid-template-columns:1fr}
+ .pass-main{padding:22px 20px 20px 26px}
+ .pass-stub{border-left:0;border-top:2px dashed #cbd5e1;flex-direction:row;flex-wrap:wrap}
+ .pass-stub::before,.pass-stub::after{display:none}
+ .cta{grid-template-columns:1fr;padding:24px}
+ .detail{padding:18px}
+}
+@media (max-width:480px){
+ .wrap{padding:0 14px}
+ .back{font-size:13px}
+ .printbtn{display:none}
+ .diagram{padding:8px}
+ .sl output{flex-basis:96px;font-size:11px}
+ .ends{padding-right:108px}
+ .tools{grid-template-columns:1fr}
+ .grp,.bgrp{padding-left:12px;padding-right:12px}
+ .card{padding:16px}
+ .big{font-size:38px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media print{
+ @page{margin:14mm}
+ body{background:#fff;font-size:11pt;line-height:1.45}
+ .bar,.tabs,.skip,.btn,footer,.hint,.row,.cta,.js-only{display:none!important}
+ .pass{display:block;box-shadow:none;border:0;border-bottom:2px solid #000;border-radius:0}.pass::before,.pass-stub{display:none}
+ .detail[hidden]{display:block}
+ .detail{box-shadow:none;border:0;border-bottom:1px solid #ccc;border-radius:0;padding:8px 0;break-inside:avoid}
+ a{color:#000;text-decoration:none}
+ section{padding:12px 0}
+}
+
+/* IBO additions */
+.dot.in{background:var(--blue)}.dot.se{background:var(--sky)}.dot.fl{background:var(--amber)}.dot.gu{background:#16a34a}.dot.le{background:#7c3aed}
+.bars .fill.in{background:var(--blue)}.bars .fill.se{background:var(--sky)}.bars .fill.fl{background:var(--amber)}.bars .fill.gu{background:#16a34a}.bars .fill.le{background:#7c3aed}
+.bar .wrap .btn.ibc{background:#eff6ff;border-color:#bfdbfe;color:var(--blue)}
+.pass::before{background:linear-gradient(var(--blue),#10b981)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:0 0 14px}
+.cmp .card{display:flex;flex-direction:column;gap:8px}
+.cmp .card.good{border-color:#93c5fd;box-shadow:0 12px 30px -18px rgba(29,78,216,.45)}
+.cmp h3{margin:0;font-size:17px;letter-spacing:-.01em}
+.cmp .q{margin:0;padding:10px 14px;border-radius:10px;background:#f1f5f9;border-left:3px solid #94a3b8;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink2)}
+.cmp .good .q{background:#eff6ff;border-left-color:var(--blue)}
+.cmp ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14.5px;color:var(--ink2)}
+.cmp li{position:relative;padding-left:18px}
+.cmp li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:#94a3b8}
+.cmp .good li::before{background:var(--blue)}
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px;padding:0;list-style:none}
+.kit li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kit li span{display:block;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--blue);margin-bottom:3px}
+.kit li b{display:block;font-size:15px;margin-bottom:2px}
+.kit li p{margin:0;font-size:14px;color:var(--ink2)}
+.bridge{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch}
+.bridge .card{display:flex;flex-direction:column;gap:6px}
+.bridge .card p{margin:0;color:var(--ink2);font-size:15px}
+.bridge .card h3{margin:0;font-size:17px}
+.bridge .card.next{border-color:#6ee7b7;background:#f0fdf4}
+.bridge .arrow{align-self:center;font:700 22px ui-monospace,Menlo,monospace;color:var(--amber)}
+.note{font-size:14px;color:var(--ink2);background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:10px 14px;margin:14px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.step{display:flex;flex-direction:column;gap:6px;position:relative}
+.step .n{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--blue)}
+.step h3{margin:0;font-size:19px;letter-spacing:-.015em}
+.step p{margin:0;color:var(--ink2);font-size:15px}
+.step .move{font-size:13.5px;color:var(--mute)}
+.step .row{margin-top:auto;padding-top:6px}
+.step.s3{border-color:#a7f3d0}
+.anti{margin:16px 0 0;padding:12px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:12px}
+.anti b{display:block;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#991b1b;margin-bottom:4px}
+.anti span{font-size:15px;color:var(--ink2)}
+.detail .stagebar{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:var(--mute);text-transform:uppercase;margin:12px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.chip{position:relative;display:inline-block;cursor:pointer}
+.chip input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;margin:0;cursor:pointer}
+.chip span{display:inline-block;font-size:14px;font-weight:600;color:var(--ink2);background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:8px 13px;line-height:1.2}
+.chip:hover span{border-color:var(--blue)}
+.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.field{display:block;margin:0 0 12px}
+.field>span{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.field small{display:block;font-weight:400;font-size:12.5px;color:var(--mute);margin-top:3px}
+.field input[type=text],.field textarea,.field select{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--ink)}
+.field textarea{min-height:68px;resize:vertical;line-height:1.45}
+.field[hidden]{display:none}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.hint2{font-size:13px;color:var(--mute);margin:0 0 10px}
+.pseats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 6px;padding:0;list-style:none}
+.pseat{border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center;font-weight:700;font-size:13px;min-width:0}
+.pseat span.no{display:block;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.12em;margin-bottom:3px}
+.pseat em{display:block;width:max-content;max-width:100%;margin:6px auto 0;font:700 9px/1 ui-monospace,Menlo,monospace;font-style:normal;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 7px}
+.pseat .who{display:block;font-weight:600;font-size:12.5px;margin-top:6px;overflow-wrap:anywhere}
+.pseat.human{background:#eff6ff;border-color:#bfdbfe;color:#0f172a}
+.pseat.human .no{color:#1d4ed8}
+.pseat.human em{background:#dbeafe;color:#1e3a8a;border:1px solid #bfdbfe}
+.pseat.agent{background:#ecfdf5;border-color:#a7f3d0;color:#064e3b}
+.pseat.agent .no{color:#047857}
+.pseat.agent em{background:#d1fae5;color:#065f46;border:1px solid #a7f3d0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--mute);margin:0 0 14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend .lh{background:#1d4ed8}.legend .la{background:#047857}
+.cta .row .btn{margin:0}
+.cta2{display:flex;flex-wrap:wrap;gap:10px}
+.cta .btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.cta .btn.alt:hover{background:#fff;color:var(--ink);border-color:#fff}
+@media (max-width:860px){
+ .kit{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:768px){
+ .cmp{grid-template-columns:minmax(0,1fr)}
+ .bridge{grid-template-columns:minmax(0,1fr)}
+ .bridge .arrow{transform:rotate(90deg);justify-self:center}
+ .fgrid{grid-template-columns:minmax(0,1fr)}
+ .pseats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:480px){
+ .kit{grid-template-columns:minmax(0,1fr)}
+ .bar .wrap .btn.ibc{padding:9px 10px}
+}
+@media (max-width:560px){
+ .node .ttl{font-size:19px}.node .sub{font-size:11px;letter-spacing:.04em}.node .no{font-size:12.5px}
+ .loop-lbl{font-size:11.5px;letter-spacing:.05em}
+}
+.field textarea{min-height:92px}
+.sl output{flex:0 0 132px}
+.ends{padding-right:144px}
+@media (max-width:480px){.sl output{flex-basis:104px}.ends{padding-right:116px}}
+</style>
+</head>
+<body class="nojs">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="back" href="./index.html">← Back to James McConnell</a>
+    <span class="spacer"></span>
+    <a class="btn ibc" href="./ibc.html">IBC guide →</a>
+  </div>
+</header>
+<nav class="tabs" aria-label="On this page">
+  <div class="wrap">
+    <a href="#what"><i></i>01 What is IBO</a>
+    <a href="#start"><i></i>02 Start here</a>
+    <a href="#explore"><i></i>03 Explore the model</a>
+    <a href="#starter"><i></i>04 Assistant Starter</a>
+    <a href="#check"><i></i>05 Readiness check</a>
+    <a href="#pair"><i></i>06 Pair prompting</a>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <div class="pass">
+        <div class="pass-main">
+          <p class="kicker">Field guide · Working with AI assistants</p>
+          <h1>Intent Based Orchestration</h1>
+          <p class="tagline">From your first AI assistant to pair prompting, made interactive</p>
+          <p class="summary">IBO is a way of working with AI assistants and agents. Instead of sending one-off prompts, you give the assistant a clear intent (the outcome, why it matters, the constraints and what good looks like), the right seat, a working rhythm and a check loop. Start with one routine task or communication friction, then grow into pair prompting as a team.</p>
+          <p class="byline">By James McConnell. IBO is the natural follow-on to <a href="./ibc.html">Intent Based Communication (IBC)</a>. Everything on this page runs in your browser, and nothing you type leaves it.</p>
+        </div>
+        <div class="pass-stub">
+          <div class="stub-row"><b>Model stages</b><span class="badge">5</span></div>
+          <div class="stub-row"><b>Tools</b><span>3 you can use today</span></div>
+          <div class="stub-row"><b>Start with</b><span>One routine task</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="what" aria-labelledby="h-what">
+      <h2 id="h-what">01 · What is IBO</h2>
+      <h3 class="sec-title">Stop sending one-off prompts. Start giving intent.</h3>
+      <p class="sec-sub">Most people meet an AI assistant through a quick request. That works for a quick answer. It struggles with routine work, where you need the same good result every week and everyone needs to trust it.</p>
+      <div class="cmp">
+        <div class="card"><p class="kicker">Instead of</p><h3>A one-off prompt</h3><p class="q">Summarize this meeting.</p><ul><li>No audience, so the summary guesses who it is for</li><li>No length or format, so it changes every time</li><li>No checks, so mistakes reach other people</li><li>Nothing kept, so you start again next week</li></ul></div>
+        <div class="card good"><p class="kicker">Try</p><h3>An IBO brief</h3><p class="q">Goal: a short summary of decisions and actions for people who missed the meeting. Constraints: only owners and dates that were said aloud, and mark unclear ones [CHECK]. Draft only; I review before sharing. Run after each meeting.</p><ul><li>Clear intent: outcome, audience, constraints</li><li>A seat for the assistant and a seat for you</li><li>A rhythm: it runs after each meeting</li><li>A check loop: you review, then refine the brief</li></ul></div>
+      </div>
+      <ul class="kit" aria-label="The four things an IBO brief gives the assistant">
+        <li><span>01</span><b>Intent</b><p>The outcome, why it matters, the limits and what good looks like.</p></li>
+        <li><span>02</span><b>Seat</b><p>Who does what: which work the assistant does and who owns the result.</p></li>
+        <li><span>03</span><b>Rhythm</b><p>What triggers the work, how often it runs and where the output lands.</p></li>
+        <li><span>04</span><b>Check loop</b><p>What a person reviews, and how the brief improves after each run.</p></li>
+      </ul>
+      <div class="bridge">
+        <div class="card"><p class="kicker">Intent Based Communication</p><h3>IBC: humans communicate intent to each other</h3><p>A remote-first model built on psychological safety, asynchronous communication and Working Agreements.</p><p><a href="./ibc.html">Open the IBC guide</a></p></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="card next"><p class="kicker">Intent Based Orchestration</p><h3>IBO: orchestrating work between humans and AI</h3><p>The same habit of making intent explicit, extended to assistants and agents. A brief does for an assistant what a Working Agreement does for a team.</p></div>
+      </div>
+      <p class="note">Works with any AI assistant or agent. Follow your organization's policies on data and AI use, and keep confidential or personal information out of any tool you are not approved to use it with.</p>
+    </section>
+
+    <section id="start" aria-labelledby="h-start">
+      <h2 id="h-start">02 · Start here</h2>
+      <h3 class="sec-title">Three steps, one tool at each</h3>
+      <p class="sec-sub">You do not need a team, a budget or a big plan. Begin with one routine and move on when it is working.</p>
+      <ol class="steps">
+        <li class="card step"><span class="n">STEP 1 · INDIVIDUAL</span><h3>Personal assistant</h3><p>Pick one routine task or communication friction that is yours alone, such as a weekly update or inbox triage. Give the assistant a brief and try it for two weeks.</p><p class="move"><b>Move on when</b> the brief has survived two weeks and you have trimmed it at least once.</p><div class="row"><a class="btn primary" href="#starter">Use the Assistant Starter</a></div></li>
+        <li class="card step"><span class="n">STEP 2 · TEAM</span><h3>Team assistant</h3><p>Choose a routine the whole team feels, like meeting notes, handoffs or onboarding questions. Name an owner, agree the checks, and keep the brief where everyone can see it.</p><p class="move"><b>Move on when</b> the team trusts the checks and the brief changes after reviews.</p><div class="row"><a class="btn primary" href="#starter">Starter, team mode</a><a class="btn" href="#check">Readiness check</a></div></li>
+        <li class="card step s3"><span class="n">STEP 3 · TEAM, TOGETHER</span><h3>Pair prompting</h3><p>For harder work, such as drafting a plan or a design, prompt together. Four seats, three human and one AI, keep the thinking visible and the checking built in.</p><p class="move"><b>Start with</b> a 45-minute session on a real piece of work.</p><div class="row"><a class="btn primary" href="#pair">Plan a session</a></div></li>
+      </ol>
+    </section>
+
+    <section id="explore" aria-labelledby="h-explore">
+      <h2 id="h-explore">03 · Explore the model</h2>
+      <h3 class="sec-title">Five stages, one loop that keeps improving</h3>
+      <p class="sec-sub">Select any stage to see what it means, the questions to ask and the mistake to avoid.</p>
+      <div class="explorer">
+        <div class="card diagram">
+
+<svg id="model" viewBox="0 0 470 296" role="group" aria-label="Intent Based Orchestration model: five stages from Intent to Seats, Flow, Guardrails and Learning, with a loop back to refine the brief" focusable="false">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#f59e0b"/></marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#0ea5e9"/></marker>
+  </defs>
+  <path class="up" d="M140 65 L162 65" marker-end="url(#ahs)"/>
+  <path class="up" d="M305 65 L327 65" marker-end="url(#ahs)"/>
+  <path class="up" d="M400 124 L400 175" marker-end="url(#ahs)"/>
+  <path class="up" d="M328 235 L308 235" marker-end="url(#ahs)"/>
+  <path class="loop" d="M164 235 L100 235 Q70 235 70 205 L70 126" marker-end="url(#ah)"/>
+  <text class="loop-lbl" x="70" y="266" text-anchor="middle">REFINE THE BRIEF</text>
+  <text class="loop-lbl" x="70" y="282" text-anchor="middle">THEN GO AGAIN</text>
+  <g class="node" data-node="in" role="button" tabindex="0" aria-pressed="false" aria-controls="detail-in" aria-label="Intent, stage 1 of 5. Show details.">
+    <rect class="box" x="2" y="10" width="136" height="110" rx="14"/>
+    <text class="no" x="18" y="38">01</text>
+    <text class="ttl" x="18" y="72">Intent</text>
+    <text class="sub" x="18" y="100">Outcome + why</text>
+  </g>
+  <g class="node" data-node="se" role="button" tabindex="0" aria-pressed="false" aria-controls="detail-se" aria-label="Seats, stage 2 of 5. Show details.">
+    <rect class="box" x="167" y="10" width="136" height="110" rx="14"/>
+    <text class="no" x="183" y="38">02</text>
+    <text class="ttl" x="183" y="72">Seats</text>
+    <text class="sub" x="183" y="100">Who does what</text>
+  </g>
+  <g class="node" data-node="fl" role="button" tabindex="0" aria-pressed="false" aria-controls="detail-fl" aria-label="Flow, stage 3 of 5. Show details.">
+    <rect class="box" x="332" y="10" width="136" height="110" rx="14"/>
+    <text class="no" x="348" y="38">03</text>
+    <text class="ttl" x="348" y="72">Flow</text>
+    <text class="sub" x="348" y="100">Triggers + pace</text>
+  </g>
+  <g class="node" data-node="gu" role="button" tabindex="0" aria-pressed="false" aria-controls="detail-gu" aria-label="Guardrails, stage 4 of 5. Show details.">
+    <rect class="box" x="332" y="180" width="136" height="110" rx="14"/>
+    <text class="no" x="348" y="208">04</text>
+    <text class="ttl" x="348" y="242">Guardrails</text>
+    <text class="sub" x="348" y="270">Checks + limits</text>
+  </g>
+  <g class="node" data-node="le" role="button" tabindex="0" aria-pressed="false" aria-controls="detail-le" aria-label="Learning, stage 5 of 5. Show details.">
+    <rect class="box" x="167" y="180" width="136" height="110" rx="14"/>
+    <text class="no" x="183" y="208">05</text>
+    <text class="ttl" x="183" y="242">Learning</text>
+    <text class="sub" x="183" y="270">Refine + share</text>
+  </g>
+</svg>
+          <p class="hint js-only">Tap or click a stage. Arrow keys move between stages.</p>
+        </div>
+
+      <article class="detail" id="detail-in" aria-labelledby="dt-in">
+        <p class="kicker">01 · Stage 1 of 5</p>
+        <h3 id="dt-in">Intent</h3>
+        <blockquote>Say what good looks like before you ask.</blockquote>
+        <p class="lead">Intent is the difference between a prompt and a brief. It tells the assistant the outcome you want, why it matters, the limits it has to respect and how you will know it is done. The clearer the intent, the less you repair afterwards.</p>
+        <h4>Four parts of a clear intent</h4>
+        <ul class="practices"><li><b>Outcome</b><span>What should exist or be different when the work is finished.</span></li><li><b>Why it matters</b><span>Who will use the result and what they will do with it, so the assistant can make sensible trade-offs.</span></li><li><b>Constraints</b><span>Length, tone, format, sources to use, and what the assistant must not do or assume.</span></li><li><b>Definition of done</b><span>The checks that tell you the result is good enough to use.</span></li></ul>
+        <h4>Questions to ask</h4><ul class="qs"><li>What would be different tomorrow if this worked?</li><li>Who is the result for, and what will they do with it?</li><li>What must the assistant not do, assume or touch?</li></ul>
+        <div class="anti"><b>Common anti-pattern</b><span>One-line requests that leave the assistant to guess the audience, the constraints and the finish line, then fixing the output by hand every time.</span></div>
+      </article>
+
+      <article class="detail" id="detail-se" aria-labelledby="dt-se">
+        <p class="kicker">02 · Stage 2 of 5</p>
+        <h3 id="dt-se">Seats</h3>
+        <blockquote>Every piece of work needs a named owner, and the assistant is never it.</blockquote>
+        <p class="lead">A seat is a role in the work, held by a human or by an AI assistant or agent. Even on your own you hold two seats: the one who sets the intent and the one who checks the result. In a team, the seats are explicit so nobody assumes someone else is reviewing.</p>
+        <h4>Seats to decide up front</h4>
+        <ul class="practices"><li><b>Owner (human)</b><span>Sets the intent and is accountable for what leaves the team.</span></li><li><b>Assistant or agent (AI)</b><span>Drafts, sorts, summarizes, compares and proposes. Works to the brief and flags what it is unsure of.</span></li><li><b>Reviewer (human)</b><span>Checks the output against the definition of done before it is used. Ideally not the same moment as the person who asked.</span></li><li><b>Observers (optional)</b><span>People who follow along, learn and suggest, without driving.</span></li></ul>
+        <h4>Questions to ask</h4><ul class="qs"><li>Which parts of this work does the assistant do, and which stay with a person?</li><li>Who is accountable for the final result?</li><li>Who reviews the output, and what are they looking for?</li></ul>
+        <div class="anti"><b>Common anti-pattern</b><span>Treating the assistant as an oracle, or as someone to blame, so nobody owns the result.</span></div>
+      </article>
+
+      <article class="detail" id="detail-fl" aria-labelledby="dt-fl">
+        <p class="kicker">03 · Stage 3 of 5</p>
+        <h3 id="dt-fl">Flow</h3>
+        <blockquote>Make it a rhythm, not a favor you remember to ask.</blockquote>
+        <p class="lead">Flow is how the work moves between people and the assistant: what starts it, what goes in, where the output lands, how often it runs and where the assistant may act versus only draft. A routine with a trigger and a home becomes part of how the team works.</p>
+        <h4>Parts of a working flow</h4>
+        <ul class="practices"><li><b>Trigger</b><span>What starts the work: a time, an event such as the end of a meeting, or a request.</span></li><li><b>Handoffs</b><span>What goes into the assistant, what comes out, in which format, and who receives it.</span></li><li><b>Cadence</b><span>How often it runs, for example daily, weekly or after each meeting.</span></li><li><b>Acts versus drafts</b><span>Where the assistant may act on its own, such as sorting or tagging, and where it may only draft for a person to send.</span></li></ul>
+        <h4>Questions to ask</h4><ul class="qs"><li>What starts this: a time, an event or a request?</li><li>What does the assistant hand over, to whom and in what format?</li><li>Where may it act on its own, and where may it only draft?</li></ul>
+        <div class="anti"><b>Common anti-pattern</b><span>Automating the whole chain on day one, so a mistake spreads before anyone has seen one.</span></div>
+      </article>
+
+      <article class="detail" id="detail-gu" aria-labelledby="dt-gu">
+        <p class="kicker">04 · Stage 4 of 5</p>
+        <h3 id="dt-gu">Guardrails</h3>
+        <blockquote>Decide what needs a human before something goes wrong, not after.</blockquote>
+        <p class="lead">Guardrails are the agreed review points and limits around the assistant's work. They cover what a person checks before output is used, what information stays out of the assistant and what always needs human approval. Follow your organization's policies on data and AI use.</p>
+        <h4>Guardrails to set</h4>
+        <ul class="practices"><li><b>Review points</b><span>What a human verifies every time: facts, names, dates, numbers, tone.</span></li><li><b>Data boundaries</b><span>Information that must never go into the assistant, such as confidential or personal data.</span></li><li><b>Human approval</b><span>Outputs that cannot be sent, published or acted on until a person says yes.</span></li><li><b>Fallback</b><span>What the assistant does when it is unsure: ask, mark it [CHECK], or stop.</span></li></ul>
+        <h4>Questions to ask</h4><ul class="qs"><li>What information must never go into the assistant?</li><li>Which outputs need a person to approve them before they are sent or acted on?</li><li>What should the assistant do when it is unsure?</li></ul>
+        <div class="anti"><b>Common anti-pattern</b><span>Guardrails that live only in people's heads, so each person guesses differently, or sharing sensitive data because the tool was convenient.</span></div>
+      </article>
+
+      <article class="detail" id="detail-le" aria-labelledby="dt-le">
+        <p class="kicker">05 · Stage 5 of 5</p>
+        <h3 id="dt-le">Learning</h3>
+        <blockquote>Fix the brief, not just the output.</blockquote>
+        <p class="lead">Learning closes the loop. After a few runs, look at what the assistant got right and wrong, change the instructions so the miss does not repeat, and share what works with others. The brief gets better each round, and so does the team's fluency.</p>
+        <h4>Ways to close the loop</h4>
+        <ul class="practices"><li><b>Short retro</b><span>A few minutes each week: what saved time, what needed fixing, what surprised us.</span></li><li><b>Refine the brief</b><span>Turn the most repeated fix into a line in the instructions, and note the change.</span></li><li><b>Share what works</b><span>Show a colleague or the team the brief that worked and why.</span></li><li><b>Retire what does not</b><span>Stop routines that cost more effort than they save.</span></li></ul>
+        <h4>Questions to ask</h4><ul class="qs"><li>What did the assistant get right and wrong this week?</li><li>Which single line in the brief would have prevented the biggest miss?</li><li>What can another person or team reuse?</li></ul>
+        <div class="anti"><b>Common anti-pattern</b><span>Starting a fresh chat each time and re-explaining everything, so nothing learned is ever kept.</span></div>
+      </article>
+      </div>
+    </section>
+
+    <section id="starter" aria-labelledby="h-starter">
+      <h2 id="h-starter">04 · Assistant Starter</h2>
+      <h3 class="sec-title">Turn one routine into a brief your assistant can use</h3>
+      <p class="sec-sub">Pick a routine workflow or communication friction, answer a few questions and get instructions to paste into your assistant, plus a two-week trial plan. Edit anything, the preview updates as you type.</p>
+      <p class="no-js-only card">The interactive tools need JavaScript. The model section above explains what each brief should contain.</p>
+      <div class="two js-only">
+        <form id="starter" onsubmit="return false" autocomplete="off">
+          <div class="bgrp"><h4>1 · What kind of assistant?</h4>
+            <fieldset class="opt"><legend>Who is it for?</legend><div class="chips"><label class="chip"><input type="radio" name="atype" id="t-personal" value="personal" checked><span>Personal assistant</span></label><label class="chip"><input type="radio" name="atype" id="t-team" value="team"><span>Team assistant</span></label></div></fieldset></div>
+          <div class="bgrp"><h4>2 · Pick a routine or friction</h4>
+            <fieldset class="opt"><legend>Presets (picking one refills the form below)</legend><div class="chips"><label class="chip"><input type="radio" name="preset" id="p-status" value="status" checked><span>Weekly status update</span></label><label class="chip"><input type="radio" name="preset" id="p-meeting" value="meeting"><span>Meeting notes and actions</span></label><label class="chip"><input type="radio" name="preset" id="p-inbox" value="inbox"><span>Inbox triage</span></label><label class="chip"><input type="radio" name="preset" id="p-stakeholder" value="stakeholder"><span>Stakeholder update</span></label><label class="chip"><input type="radio" name="preset" id="p-onboarding" value="onboarding"><span>Onboarding FAQs</span></label><label class="chip"><input type="radio" name="preset" id="p-handoff" value="handoff"><span>Handoff between time zones</span></label><label class="chip"><input type="radio" name="preset" id="p-custom" value="custom"><span>Something else</span></label></div></fieldset>
+            <label class="field" for="s-wf"><span>Routine workflow or friction</span><input type="text" id="s-wf" maxlength="120" placeholder="e.g. Weekly status update"></label></div>
+          <div class="bgrp"><h4>3 · Guided brief</h4>
+            <label class="field" for="s-who"><span id="s-who-label">Your name</span><input type="text" id="s-who" maxlength="80" placeholder="e.g. Sam"></label>
+            <label class="field" for="s-intent"><span>Intent: the outcome and why it matters</span><textarea id="s-intent" maxlength="500"></textarea></label>
+            <label class="field" for="s-audience"><span>Audience: who the result is for</span><input type="text" id="s-audience" maxlength="200"></label>
+            <label class="field" for="s-inputs"><span>Inputs: what you will give it</span><input type="text" id="s-inputs" maxlength="300"></label>
+            <label class="field" for="s-constraints"><span>Constraints: limits, format, what not to do</span><textarea id="s-constraints" maxlength="500"></textarea></label>
+            <div class="fgrid"><label class="field" for="s-tone"><span>Tone</span><select id="s-tone"><option>Plain and direct</option><option>Warm and friendly</option><option>Formal and professional</option><option>Short bullets</option></select></label><label class="field" for="s-cadence"><span>Cadence</span><select id="s-cadence"><option value="every day">Every day</option><option value="every week">Every week</option><option value="every two weeks">Every two weeks</option><option value="after each meeting">After each meeting</option><option value="whenever a trigger happens">Whenever a trigger happens</option><option value="only when asked">Only when asked</option></select></label></div>
+            <label class="field" for="s-checks"><span>What a human must check</span><textarea id="s-checks" maxlength="400"></textarea></label>
+            <label class="field" id="s-lives-field" for="s-lives" hidden><span>Where will the brief live?</span><input type="text" id="s-lives" maxlength="160" placeholder="e.g. link or page name"><small>Team assistants work best when everyone can find and update the brief.</small></label></div>
+        </form>
+        <aside class="preview card" aria-label="Assistant brief preview">
+          <p class="kicker">Live Markdown preview</p>
+          <pre id="mdStarter" tabindex="0" aria-label="Assistant brief in Markdown"></pre>
+          <div class="row"><button class="btn primary" id="copyStarter" type="button">Copy Markdown</button><button class="btn" id="dlStarter" type="button">Download .md</button><button class="btn" id="resetStarter" type="button">Reset</button><span class="copied" id="copiedStarter" role="status" aria-live="polite"></span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="check" aria-labelledby="h-check">
+      <h2 id="h-check">05 · AI Orchestration Readiness Check</h2>
+      <h3 class="sec-title">60 seconds, eight sliders, one place to start</h3>
+      <p class="sec-sub">Rate how true each statement is for you or your team today, from 1 (not yet) to 5 (consistently). Nothing leaves your browser.</p>
+      <div class="two js-only">
+        <div>
+
+        <fieldset class="grp">
+          <legend><span class="dot in"></span>Intent</legend>
+          <div class="sl">
+            <label for="sl-in1">When I ask an assistant for something, I say the outcome, who it is for and what good looks like.</label>
+            <div class="sl-row"><input type="range" id="sl-in1" min="1" max="5" step="1" value="3" data-id="in1" aria-describedby="out-in1"><output id="out-in1" for="sl-in1">3 · Sometimes</output></div>
+            <div class="ends" aria-hidden="true"><span>1 Not yet</span><span>5 Consistently</span></div>
+          </div>          <div class="sl">
+            <label for="sl-in2">We have picked one specific routine task or communication friction for an assistant to help with first.</label>
+            <div class="sl-row"><input type="range" id="sl-in2" min="1" max="5" step="1" value="3" data-id="in2" aria-describedby="out-in2"><output id="out-in2" for="sl-in2">3 · Sometimes</output></div>
+            <div class="ends" aria-hidden="true"><span>1 Not yet</span><span>5 Consistently</span></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="grp">
+          <legend><span class="dot se"></span>Seats</legend>
+          <div class="sl">
+            <label for="sl-se1">It is clear which parts of the work the assistant does, which stay with a person and who owns the final result.</label>
+            <div class="sl-row"><input type="range" id="sl-se1" min="1" max="5" step="1" value="3" data-id="se1" aria-describedby="out-se1"><output id="out-se1" for="sl-se1">3 · Sometimes</output></div>
+            <div class="ends" aria-hidden="true"><span>1 Not yet</span><span>5 Consistently</span></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="grp">
+          <legend><span class="dot fl"></span>Flow</legend>
+          <div class="sl">
+            <label for="sl-fl1">Assistant work has a clear trigger and rhythm, and results land where people already work.</label>
+            <div class="sl-row"><input type="range" id="sl-fl1" min="1" max="5" step="1" value="3" data-id="fl1" aria-describedby="out-fl1"><output id="out-fl1" for="sl-fl1">3 · Sometimes</output></div>
+            <div class="ends" aria-hidden="true"><span>1 Not yet</span><span>5 Consistently</span></div>
+          </div>          <div class="sl">
+            <label for="sl-fl2">We know where the assistant may act on its own and where it may only draft for a person to send.</label>
+            <div class="sl-row"><input type="range" id="sl-fl2" min="1" max="5" step="1" value="3" data-id="fl2" aria-describedby="out-fl2"><output id="out-fl2" for="sl-fl2">3 · Sometimes</output></div>
+            <div class="ends" aria-hidden="true"><span>1 Not yet</span><span>5 Consistently</span></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="grp">
+          <legend><span class="dot gu"></span>Guardrails</legend>
+          <div class="sl">
+            <label for="sl-gu1">A person reviews AI output before it is sent, published or acted on, and knows what to look for.</label>
+            <div class="sl-row"><input type="range" id="sl-gu1" min="1" max="5" step="1" value="3" data-id="gu1" aria-describedby="out-gu1"><output id="out-gu1" for="sl-gu1">3 · Sometimes</output></div>
+            <div class="ends" aria-hidden="true"><span>1 Not yet</span><span>5 Consistently</span></div>
+          </div>          <div class="sl">
+            <label for="sl-gu2">We know what information must never go into an assistant, and we follow our organization's policy on AI use.</label>
+            <div class="sl-row"><input type="range" id="sl-gu2" min="1" max="5" step="1" value="3" data-id="gu2" aria-describedby="out-gu2"><output id="out-gu2" for="sl-gu2">3 · Sometimes</output></div>
+            <div class="ends" aria-hidden="true"><span>1 Not yet</span><span>5 Consistently</span></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="grp">
+          <legend><span class="dot le"></span>Learning</legend>
+          <div class="sl">
+            <label for="sl-le1">We regularly look at what worked and what did not, update the brief and share what works with others.</label>
+            <div class="sl-row"><input type="range" id="sl-le1" min="1" max="5" step="1" value="3" data-id="le1" aria-describedby="out-le1"><output id="out-le1" for="sl-le1">3 · Sometimes</output></div>
+            <div class="ends" aria-hidden="true"><span>1 Not yet</span><span>5 Consistently</span></div>
+          </div>
+        </fieldset>
+        </div>
+        <aside class="results card" aria-label="Your results" aria-live="polite">
+          <div class="score"><div class="big"><span id="overall">3.0</span> <small>/ 5</small></div><div><p class="kicker">Overall readiness</p><span class="band" id="band">Working well</span></div></div>
+          <ul class="bars" id="bars"></ul>
+          <div class="recs"><h3>Your highest-leverage next steps</h3><div id="recs"></div></div>
+          <p class="fine">The stages come from the IBO model; the Monday actions are suggested ways to start, not benchmarks.</p>
+          <div class="row"><button class="btn" id="resetHealth" type="button">Reset</button><a class="btn primary" href="#starter">Build an assistant brief</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="pair" aria-labelledby="h-pair">
+      <h2 id="h-pair">06 · Pair Prompting Session Builder</h2>
+      <h3 class="sec-title">Plan a session for people and an AI to work together</h3>
+      <p class="sec-sub"><b>Pair prompting</b> is people prompting an AI together, like pair programming. The IBO twist is a four-seat setup: three human seats (Prompt Writer, Critique, Validator / Learner) and one AI Agent seat, with optional observers. Seats rotate so everyone learns every role.</p>
+      <div class="two js-only">
+        <form id="pair" onsubmit="return false" autocomplete="off">
+          <div class="bgrp"><h4>The seats</h4>
+            <ul class="pseats" aria-label="The four seats"><li class="pseat human"><span class="no">01</span>Prompt Writer<em>Human</em><span class="who">[Name 1]</span></li><li class="pseat human"><span class="no">02</span>Critique<em>Human</em><span class="who">[Name 2]</span></li><li class="pseat human"><span class="no">03</span>Validator / Learner<em>Human</em><span class="who">[Name 3]</span></li><li class="pseat agent"><span class="no">04</span>AI Agent<em>AI Agent</em><span class="who">[AI assistant or agent used]</span></li></ul>
+            <p class="legend"><span><i class="lh"></i>Human seat (3)</span><span><i class="la"></i>AI Agent seat (1)</span></p>
+            <div class="fgrid"><label class="field" for="p-n1"><span>Person 1</span><input type="text" id="p-n1" maxlength="60" placeholder="Name"></label><label class="field" for="p-n2"><span>Person 2</span><input type="text" id="p-n2" maxlength="60" placeholder="Name"></label><label class="field" for="p-n3"><span>Person 3</span><input type="text" id="p-n3" maxlength="60" placeholder="Name"></label><label class="field" for="p-agent"><span>AI agent or assistant</span><input type="text" id="p-agent" maxlength="80" placeholder="e.g. our approved assistant"></label></div>
+            <label class="field" for="p-obs"><span>Observers (optional)</span><input type="text" id="p-obs" maxlength="160" placeholder="Names, if any"></label></div>
+          <div class="bgrp"><h4>The session</h4>
+            <label class="field" for="p-goal"><span>Session goal</span><input type="text" id="p-goal" maxlength="160" placeholder="e.g. Draft the onboarding checklist for new joiners"></label>
+            <label class="field" for="p-done"><span>What good looks like</span><input type="text" id="p-done" maxlength="240" placeholder="e.g. A one-page checklist a new joiner could follow alone"></label>
+            <div class="fgrid"><label class="field" for="p-time"><span>Time-box</span><select id="p-time"><option value="30">30 minutes</option><option value="45" selected>45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option></select></label>
+            <label class="field" for="p-rot"><span>Rotation rhythm</span><select id="p-rot"><option value="10" selected>Rotate every 10 minutes</option><option value="15">Rotate every 15 minutes</option><option value="task">Rotate when the sub-task changes</option><option value="none">No rotation this session</option></select></label></div></div>
+          <div class="bgrp"><h4>Checks we agree to</h4>
+          <label class="ck" for="c1"><input type="checkbox" id="c1" data-md="The Prompt Writer states the goal, constraints and definition of done before the first prompt." checked><span>The Prompt Writer states the goal, constraints and definition of done before the first prompt.</span></label>
+          <label class="ck" for="c2"><input type="checkbox" id="c2" data-md="The Critique challenges every prompt before it runs." checked><span>The Critique challenges every prompt before it runs.</span></label>
+          <label class="ck" for="c3"><input type="checkbox" id="c3" data-md="The Validator / Learner checks output against the definition of done, not just whether it reads well." checked><span>The Validator / Learner checks output against the definition of done, not just whether it reads well.</span></label>
+          <label class="ck" for="c4"><input type="checkbox" id="c4" data-md="A human verifies facts, names, numbers and sources in the output." checked><span>A human verifies facts, names, numbers and sources in the output.</span></label>
+          <label class="ck" for="c5"><input type="checkbox" id="c5" data-md="No confidential or personal data goes into a prompt unless our organization's policy allows it." checked><span>No confidential or personal data goes into a prompt unless our organization's policy allows it.</span></label>
+          <label class="ck" for="c6"><input type="checkbox" id="c6" data-md="Nothing leaves the session until a human approves it." checked><span>Nothing leaves the session until a human approves it.</span></label>
+          <label class="ck" for="c7"><input type="checkbox" id="c7" data-md="If the output misses twice, we stop, rewrite the intent together and try once more." checked><span>If the output misses twice, we stop, rewrite the intent together and try once more.</span></label>
+          <label class="ck" for="c8"><input type="checkbox" id="c8" data-md="Observers can suggest but do not drive." checked><span>Observers can suggest but do not drive.</span></label>
+          <label class="ck" for="c9"><input type="checkbox" id="c9" data-md="Before we close, we capture what worked and what to change in the brief." checked><span>Before we close, we capture what worked and what to change in the brief.</span></label>
+          </div>
+        </form>
+        <aside class="preview card" aria-label="Session plan preview">
+          <p class="kicker">Live Markdown preview</p>
+          <pre id="mdPair" tabindex="0" aria-label="Pair prompting session plan in Markdown"></pre>
+          <div class="row"><button class="btn primary" id="copyPair" type="button">Copy Markdown</button><button class="btn" id="dlPair" type="button">Download .md</button><button class="btn" id="resetPair" type="button">Reset</button><span class="copied" id="copiedPair" role="status" aria-live="polite"></span></div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="cta">
+      <div>
+        <h2>Talk it through</h2>
+        <h3>Want help setting up your first assistant or team?</h3>
+        <p>Questions, feedback or a team you would like to try this with? Get in touch.</p>
+      </div>
+      <div class="cta2">
+        <a class="btn" href="mailto:jamesclarkemcconnell@gmail.com">Email James</a>
+        <a class="btn alt" href="https://linkedin.com/in/jamesclarkemcconnell" rel="noopener">LinkedIn</a>
+        <a class="btn alt" href="./ibc.html">IBC guide</a>
+        <a class="btn alt" href="./index.html">← Home</a>
+      </div>
+    </div>
+    <footer>© James McConnell · Intent Based Orchestration (IBO), the follow-on to Intent Based Communication</footer>
+  </div>
+</main>
+
+<script>
+(function(){
+  var d=document,b=d.body;
+  b.className=b.className.replace("nojs","js").trim();
+  var $=function(id){return d.getElementById(id)};
+  var all=function(sel,root){return Array.prototype.slice.call((root||d).querySelectorAll(sel))};
+  var FENCE="\u0060\u0060\u0060";
+  var SITE="https://jacmcconnell.github.io/mywebsite/ibo.html";
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+  function trim(s){return (s||"").replace(/^\s+|\s+$/g,"")}
+  function slug(s,f){return trim(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||f}
+  function today(){try{return new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}catch(e){return ""}}
+  function ph(v,label){v=trim(v);return v?v:"["+label+"]"}
+
+  /* shared copy + download */
+  function legacyCopy(t){
+    var ta=d.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.left="-9999px";
+    d.body.appendChild(ta);ta.select();var ok=false;try{ok=d.execCommand("copy")}catch(e){}d.body.removeChild(ta);return ok;
+  }
+  function wireExport(copyId,dlId,statusId,getMd,getName){
+    var cb=$(copyId),st=$(statusId),timer=null;
+    function flash(ok){
+      cb.textContent=ok?"Copied!":"Copy failed. Select the text instead";
+      cb.classList.toggle("ok",ok);
+      st.textContent=ok?"Markdown copied to clipboard":"";
+      clearTimeout(timer);
+      timer=setTimeout(function(){cb.textContent="Copy Markdown";cb.classList.remove("ok");st.textContent=""},2200);
+    }
+    cb.addEventListener("click",function(){
+      var t=getMd();
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(function(){flash(true)},function(){flash(legacyCopy(t))});
+      }else flash(legacyCopy(t));
+    });
+    $(dlId).addEventListener("click",function(){
+      var t=getMd(),blob=new Blob([t],{type:"text/markdown;charset=utf-8"}),url=URL.createObjectURL(blob),a=d.createElement("a");
+      a.href=url;a.download=getName();d.body.appendChild(a);a.click();d.body.removeChild(a);
+      setTimeout(function(){URL.revokeObjectURL(url)},500);
+    });
+  }
+
+  /* 1. Model explorer */
+  var nodes=all(".node"),details=all(".detail");
+  function selectNode(id,focus){
+    nodes.forEach(function(n){
+      var on=n.getAttribute("data-node")===id;
+      n.setAttribute("aria-pressed",on?"true":"false");
+      n.setAttribute("class",(n.getAttribute("class")||"").replace(/\s*\bsel\b/g,"")+(on?" sel":""));
+      if(on&&focus)n.focus();
+    });
+    details.forEach(function(p){if(p.id==="detail-"+id)p.removeAttribute("hidden");else p.setAttribute("hidden","")});
+  }
+  nodes.forEach(function(n,i){
+    n.addEventListener("click",function(){selectNode(n.getAttribute("data-node"))});
+    n.addEventListener("keydown",function(e){
+      var k=e.key;
+      if(k==="Enter"||k===" "||k==="Spacebar"){e.preventDefault();selectNode(n.getAttribute("data-node"));return}
+      var t=null;
+      if(k==="ArrowRight"||k==="ArrowDown")t=(i+1)%nodes.length;
+      else if(k==="ArrowLeft"||k==="ArrowUp")t=(i-1+nodes.length)%nodes.length;
+      if(t!==null){e.preventDefault();selectNode(nodes[t].getAttribute("data-node"),true)}
+    });
+  });
+  selectNode("in");
+
+  /* 2. Assistant Starter */
+  var PRESETS=[{"id":"status","name":"Weekly status update","intent":"Turn my rough notes into a clear weekly status update: what moved, what is blocked, what is next and what decisions are needed.","audience":"My manager and key stakeholders","inputs":"Bullet notes, a task or ticket export, last week's update","constraints":"Maximum 200 words. Plain language. No claims, dates or numbers that are not in my notes.","tone":"Plain and direct","checks":"Facts, dates, names and anything marked [CHECK]","cadence":"every week"},{"id":"meeting","name":"Meeting notes and actions","intent":"Turn a transcript or rough notes into a short summary, the decisions made and an action list with owners and dates.","audience":"Attendees and people who missed the meeting","inputs":"Transcript or notes, attendee list, the agenda","constraints":"Only list owners and dates that were stated in the meeting. Mark unclear ones [CHECK]. Leave out sensitive side remarks.","tone":"Short bullets","checks":"Owners, dates and decisions, before anything is shared","cadence":"after each meeting"},{"id":"inbox","name":"Inbox triage","intent":"Sort incoming messages into reply today, reply this week, FYI and ignore, and draft short replies for the first group.","audience":"Me, for triage; the recipients of any reply I choose to send","inputs":"Messages I choose to paste in, plus my current priorities","constraints":"Never send anything. Do not invent commitments or dates. Only use information I have pasted in.","tone":"Warm and friendly","checks":"Every draft reply before it is sent, and anything about money, legal or people matters","cadence":"every day"},{"id":"stakeholder","name":"Stakeholder update","intent":"Draft a short update for one stakeholder group: what changed, how it affects them and the one thing we need from them.","audience":"One stakeholder group per run, such as sponsors or partner teams","inputs":"Latest status, risks and decisions, plus what that group cares about","constraints":"No internal-only details. No promises about dates unless I give them. One clear ask per update.","tone":"Formal and professional","checks":"Commitments, sensitive details and tone","cadence":"every two weeks"},{"id":"onboarding","name":"Onboarding FAQs","intent":"Answer new joiners' common questions from our existing documents, and flag questions the documents cannot answer.","audience":"New team members in their first weeks","inputs":"Our onboarding documents, working agreements and a list of frequent questions","constraints":"Answer only from the documents provided and name the document used. Say \"I don't know\" otherwise. No personal data.","tone":"Warm and friendly","checks":"Answers about policy, access or pay, which go to a named person","cadence":"only when asked"},{"id":"handoff","name":"Handoff between time zones","intent":"Write an end-of-day handoff note so the next time zone can pick up the work without a call: done, in progress, blocked and what I need.","audience":"Teammates in other time zones","inputs":"My task board, today's notes and open questions","constraints":"Link the source for every item. Name an owner for each open item. Under 150 words.","tone":"Short bullets","checks":"Blockers, owners and anything urgent","cadence":"every day"},{"id":"custom","name":"Something else","intent":"","audience":"","inputs":"","constraints":"","tone":"Plain and direct","checks":"","cadence":"every week"}];
+  var CAD={"every day":"every day","every week":"every week","every two weeks":"every two weeks","after each meeting":"after each meeting","whenever a trigger happens":"whenever the trigger happens","only when asked":"only when asked"};
+  var presetInputs=all("input[name=preset]"),typeInputs=all("input[name=atype]");
+  var F={wf:$("s-wf"),who:$("s-who"),intent:$("s-intent"),audience:$("s-audience"),inputs:$("s-inputs"),constraints:$("s-constraints"),tone:$("s-tone"),checks:$("s-checks"),cadence:$("s-cadence"),lives:$("s-lives")};
+  var mdS=$("mdStarter");
+  function isTeam(){return $("t-team").checked}
+  function curPreset(){var id="status";presetInputs.forEach(function(p){if(p.checked)id=p.value});return PRESETS.filter(function(p){return p.id===id})[0]}
+  function applyPreset(){
+    var p=curPreset();
+    F.wf.value=p.id==="custom"?"":p.name;
+    F.intent.value=p.intent;F.audience.value=p.audience;F.inputs.value=p.inputs;F.constraints.value=p.constraints;F.checks.value=p.checks;
+    F.tone.value=p.tone;F.cadence.value=p.cadence;
+    renderStarter();
+  }
+  function applyType(){
+    var t=isTeam();
+    $("s-who-label").textContent=t?"Team name":"Your name";
+    F.who.placeholder=t?"e.g. Support team":"e.g. Sam";
+    $("s-lives-field").hidden=!t;
+    renderStarter();
+  }
+  function buildStarter(){
+    var t=isTeam(),I=t?"we":"I",Iu=t?"We":"I",my=t?"our":"my",me=t?"us":"me";
+    var wf=ph(F.wf.value,"Routine workflow or friction"),who=trim(F.who.value);
+    var cad=CAD[F.cadence.value]||F.cadence.value;
+    var checks=ph(F.checks.value,"What a human must check");
+    var L=[];
+    L.push("# Assistant brief: "+wf,"");
+    L.push("_"+(t?"Team assistant":"Personal assistant")+(who?" for "+who:"")+" · drafted "+today()+"_","");
+    L.push("## 1. Instructions to paste into your assistant","");
+    L.push(FENCE+"text");
+    L.push("You are an assistant helping "+me+" with: "+wf+".","");
+    L.push("Goal: "+ph(F.intent.value,"Describe the outcome and why it matters"));
+    L.push("Who the result is for: "+ph(F.audience.value,"Audience"));
+    L.push("What "+I+" will give you: "+ph(F.inputs.value,"Inputs"));
+    L.push("Constraints: "+ph(F.constraints.value,"Limits, length, format, what not to do"));
+    L.push("Tone: "+F.tone.value);
+    L.push("When this runs: "+cad,"");
+    L.push("How to work:");
+    L.push("1. If anything is unclear or missing, ask "+me+" up to 3 questions before you start.");
+    L.push("2. Draft only. Do not send, post or share anything yourself.");
+    L.push("3. Mark anything you assumed or are unsure about with [CHECK].");
+    L.push("4. Stay within the constraints. If a request conflicts with them, say so instead of working around them.");
+    L.push("5. Finish with one line saying whether the result meets the goal, and what a person should verify.","");
+    L.push("A person will check before use: "+checks+".");
+    L.push(FENCE,"");
+    L.push("## 2. Human checks","");
+    L.push("- Before using any output, check: "+checks+".");
+    L.push("- Nothing is sent, published or acted on until a person approves it.");
+    L.push("- Keep confidential and personal information out of the assistant unless your organization's policy allows it.","");
+    L.push("## 3. Two-week trial plan","");
+    L.push("**Before you start (about 15 minutes)**");
+    L.push("- Paste the instructions into a new chat, or into your assistant's saved-instructions setting if it has one.");
+    L.push("- Run it once on a real past example and compare it with what "+I+" did by hand.");
+    L.push("- Note your baseline: how long this takes today, in minutes (your own estimate).","");
+    L.push("**Week 1: run it with training wheels**");
+    L.push("- Use it "+cad+". Check every output yourself.");
+    L.push("- Keep a short fixes list: each time "+I+" edit the output, write one line on why.");
+    L.push("- End of week 1 (15 minutes): turn the most repeated fixes into new lines in the instructions, and date the change.","");
+    L.push("**Week 2: run it on its own rhythm**");
+    L.push("- Use the updated instructions "+cad+".");
+    L.push("- Keep checking: "+checks+". Spot-check the rest.");
+    L.push("- Note time spent against your baseline, how many edits "+I+" needed and anything that went wrong.","");
+    if(t){
+      L.push("**As a team**");
+      L.push("- Name an owner for the brief and a backup.");
+      L.push("- Keep the brief where everyone can find it: "+ph(F.lives.value,"Where the brief lives")+".");
+      L.push("- Hold a 10-minute check-in at the end of each week: what did the assistant get wrong, and what changed in the brief?","");
+    }
+    L.push("**End of week 2: decide (about 15 minutes)**");
+    L.push("- Keep, change or stop? Write down one thing to try next.");
+    L.push("- If it works, pick the next routine, or run the AI Orchestration Readiness Check to see where to focus.","");
+    L.push("## 4. What to watch (your own signals, not benchmarks)","");
+    L.push("- Time this takes compared with your baseline.");
+    L.push("- How many edits each output needs.");
+    L.push("- Anything that needed correcting after it left "+my+" hands.","");
+    L.push("---","_Built with the Intent Based Orchestration (IBO) guide: "+SITE+"_");
+    return L.join("\n")+"\n";
+  }
+  function renderStarter(){mdS.textContent=buildStarter()}
+  presetInputs.forEach(function(p){p.addEventListener("change",applyPreset)});
+  typeInputs.forEach(function(p){p.addEventListener("change",applyType)});
+  all("input[type=text],textarea,select",$("starter")).forEach(function(i){i.addEventListener("input",renderStarter);i.addEventListener("change",renderStarter)});
+  $("resetStarter").addEventListener("click",function(){
+    $("p-status").checked=true;$("t-personal").checked=true;F.who.value="";F.lives.value="";applyType();applyPreset();
+  });
+  wireExport("copyStarter","dlStarter","copiedStarter",buildStarter,function(){return "ibo-assistant-brief-"+slug(F.wf.value,"workflow")+".md"});
+  applyType();applyPreset();
+
+  /* 3. Readiness check */
+  var PILLARS=[{"id":"in","name":"Intent"},{"id":"se","name":"Seats"},{"id":"fl","name":"Flow"},{"id":"gu","name":"Guardrails"},{"id":"le","name":"Learning"}];
+  var RECS=[{"id":"in1","p":"in","q":"When I ask an assistant for something, I say the outcome, who it is for and what good looks like.","title":"Say what good looks like","why":"An assistant that has to guess the audience, the length and the finish line will guess differently each time.","act":"Take one request you made to an assistant this week and rewrite it as four lines: outcome, why it matters, constraints and definition of done.","tool":"Assistant Starter"},{"id":"in2","p":"in","q":"We have picked one specific routine task or communication friction for an assistant to help with first.","title":"Choose one routine to start with","why":"A single, repeatable task makes it easy to see whether the assistant is actually helping.","act":"List three routine tasks that eat time or cause back-and-forth. Pick the smallest one and build its brief in the Assistant Starter.","tool":"Assistant Starter"},{"id":"se1","p":"se","q":"It is clear which parts of the work the assistant does, which stay with a person and who owns the final result.","title":"Name who owns the result","why":"The assistant can draft, sort and summarize, but a person stays accountable for what leaves the team.","act":"For your next assistant task, write one line: \"The assistant does X. [Name] reviews it and owns the result.\"","tool":"Pair Prompting Session Builder"},{"id":"fl1","p":"fl","q":"Assistant work has a clear trigger and rhythm, and results land where people already work.","title":"Give it a trigger and a home","why":"An assistant used only when someone remembers stays a side experiment. A trigger and a destination make it routine.","act":"Choose one trigger (after a meeting, Friday at 3 pm, a new request) and one place the output lands, such as the team channel or a shared doc.","tool":"Assistant Starter"},{"id":"fl2","p":"fl","q":"We know where the assistant may act on its own and where it may only draft for a person to send.","title":"Draft first, act later","why":"Letting an assistant draft is low risk. Letting it send, post or change things should be earned step by step.","act":"For one workflow, mark every step \"assistant drafts\" or \"assistant acts\". Keep anything that goes outside the team as draft-only for now.","tool":"Assistant Starter"},{"id":"gu1","p":"gu","q":"A person reviews AI output before it is sent, published or acted on, and knows what to look for.","title":"Review before anything leaves","why":"Assistants can sound confident and still be wrong. A review point catches that before it reaches anyone else.","act":"Add a \"check before use\" line to your brief: the facts, names, dates and numbers a human verifies every time.","tool":"Assistant Starter"},{"id":"gu2","p":"gu","q":"We know what information must never go into an assistant, and we follow our organization's policy on AI use.","title":"Draw the data line","why":"What goes into an assistant matters as much as what comes out. A clear boundary keeps everyone aligned on confidential and personal information.","act":"Write three examples of information that never goes into the assistant, then check them against your organization's policy on AI use.","tool":"Pair Prompting Session Builder"},{"id":"le1","p":"le","q":"We regularly look at what worked and what did not, update the brief and share what works with others.","title":"Close the loop","why":"Briefs improve when people change the instructions after a miss, not only fix the output by hand.","act":"Put 15 minutes in the calendar this Friday: review three outputs, change one line in the brief and tell one colleague what worked.","tool":"Assistant Starter"}];
+  var WORDS=["","Not yet","Rarely","Sometimes","Mostly","Consistently"];
+  var ranges=all("input[type=range][data-id]");
+  function v(id){return parseInt($("sl-"+id).value,10)}
+  function avg(ids){var s=0;ids.forEach(function(i){s+=v(i)});return s/ids.length}
+  function band(a){return a<2?"Getting started":a<3?"Taking shape":a<4?"Working well":"Well orchestrated"}
+  function renderHealth(){
+    ranges.forEach(function(r){var id=r.getAttribute("data-id");$("out-"+id).textContent=r.value+" · "+WORDS[parseInt(r.value,10)];r.setAttribute("aria-valuetext",r.value+" of 5, "+WORDS[parseInt(r.value,10)])});
+    var ids=RECS.map(function(r){return r.id});
+    var overall=avg(ids);
+    $("overall").textContent=overall.toFixed(1);
+    $("band").textContent=band(overall);
+    var bars="",pAvg={};
+    PILLARS.forEach(function(p){
+      var pi=RECS.filter(function(r){return r.p===p.id}).map(function(r){return r.id});
+      var a=avg(pi);pAvg[p.id]=a;
+      bars+='<li><span>'+p.name+'</span><span class="v">'+a.toFixed(1)+' / 5</span><span class="track"><span class="fill '+p.id+'" style="width:'+(a/5*100).toFixed(0)+'%"></span></span></li>';
+    });
+    $("bars").innerHTML=bars;
+    var ranked=RECS.map(function(r,i){return {r:r,s:v(r.id),pa:pAvg[r.p],i:i}}).sort(function(x,y){return x.s-y.s||x.pa-y.pa||x.i-y.i});
+    var out="";
+    if(ranked[0].s>=5){
+      out='<div class="rec"><b>Everything is at 5. Keep it that way.</b><p>Keep running the learning loop: review outputs, refine the brief and share what works, so your orchestration keeps pace as the assistants and your work change.</p></div>';
+    }else{
+      var pick=ranked.filter(function(x){return x.s<=3}).slice(0,3);
+      if(pick.length<2)pick=ranked.slice(0,2);
+      pick.forEach(function(x,n){
+        var pn=PILLARS.filter(function(p){return p.id===x.r.p})[0].name;
+        out+='<div class="rec"><span class="tag">'+(n+1)+' · '+pn+' · you scored '+x.s+'</span><b>'+esc(x.r.title)+'</b><p>'+esc(x.r.why)+'</p><p class="mon"><em>Try this Monday</em>'+esc(x.r.act)+'</p><p class="fine">Helpful tool: '+esc(x.r.tool)+'</p></div>';
+      });
+    }
+    $("recs").innerHTML=out;
+  }
+  ranges.forEach(function(r){r.addEventListener("input",renderHealth)});
+  $("resetHealth").addEventListener("click",function(){ranges.forEach(function(r){r.value="3"});renderHealth()});
+  renderHealth();
+
+  /* 4. Pair Prompting Session Builder */
+  var P={goal:$("p-goal"),done:$("p-done"),n1:$("p-n1"),n2:$("p-n2"),n3:$("p-n3"),agent:$("p-agent"),obs:$("p-obs"),time:$("p-time"),rot:$("p-rot")};
+  var SEATS=[
+    {name:"Prompt Writer",kind:"Human",role:"Drafts and refines the prompt out loud, turning the team's intent into clear instructions."},
+    {name:"Critique",kind:"Human",role:"Challenges the prompt before it runs and the output after it comes back: missing context, hidden assumptions, quality and risk."},
+    {name:"Validator / Learner",kind:"Human",role:"Checks the output against reality and the definition of done, and captures what the group learned."},
+    {name:"AI Agent",kind:"AI Agent",role:"Takes the assignment and returns work for the humans to review. Its output is shaped and checked by the other seats."}
+  ];
+  function humans(){return [ph(P.n1.value,"Name 1"),ph(P.n2.value,"Name 2"),ph(P.n3.value,"Name 3")]}
+  function agentName(){return trim(P.agent.value)||"[AI assistant or agent used]"}
+  function plan(){
+    var T=parseInt(P.time.value,10),mode=P.rot.value,setup=5,wrap=5,avail=T-setup-wrap,len=0,rounds=1;
+    if(mode==="10"||mode==="15"){len=parseInt(mode,10);rounds=Math.max(1,Math.floor(avail/len))}
+    else{len=avail;rounds=1}
+    return {T:T,mode:mode,setup:setup,wrap:wrap,avail:avail,len:len,rounds:rounds};
+  }
+  function renderSeats(){
+    var h=humans(),names=[h[0],h[1],h[2],agentName()];
+    all(".pseat").forEach(function(el,i){el.querySelector(".who").textContent=names[i]});
+  }
+  function buildPair(){
+    var h=humans(),pl=plan();
+    var checks=[];all("input[data-md]",$("pair")).forEach(function(i){if(i.checked)checks.push("- "+i.getAttribute("data-md"))});
+    var obs=trim(P.obs.value);
+    var L=["# Pair Prompting Session: "+ph(P.goal.value,"Session goal"),"","_Planned "+today()+" · "+pl.T+" minutes_","",
+      "## Goal","",ph(P.goal.value,"Session goal"),"",
+      "## What good looks like","",ph(P.done.value,"Definition of done: how we will know the output is good enough"),"",
+      "## Seats","","| Seat | Type | Who | What they do |","| --- | --- | --- | --- |"];
+    SEATS.forEach(function(s,i){L.push("| "+s.name+" | "+s.kind+" | "+(i<3?h[i]:agentName())+" | "+s.role+" |")});
+    L.push("");
+    L.push("Observers (optional): "+(obs?obs+". They follow along and suggest, but do not drive.":"none this session."),"");
+    L.push("## Time-box: "+pl.T+" minutes","","| Minutes | What happens |","| --- | --- |");
+    L.push("| "+pl.setup+" | Set the intent: the Prompt Writer states the goal, constraints and definition of done. |");
+    if(pl.mode==="10"||pl.mode==="15"){
+      L.push("| "+pl.avail+" | "+pl.rounds+" round"+(pl.rounds>1?"s":"")+" of about "+pl.len+" minutes. Each round: prompt written aloud, challenged, run, then validated. |");
+    }else if(pl.mode==="task"){
+      L.push("| "+pl.avail+" | Work in rounds. Each round: prompt written aloud, challenged, run, then validated. Rotate whenever the sub-task changes. |");
+    }else{
+      L.push("| "+pl.avail+" | One working block with fixed seats. Each cycle: prompt written aloud, challenged, run, then validated. |");
+    }
+    L.push("| "+pl.wrap+" | Wrap up: decide what is used, what is thrown away, and what we learned. |","");
+    L.push("## Rotation","");
+    if(pl.mode==="none"){
+      L.push("No rotation this session. Seats are fixed, and everyone swaps next session.","");
+    }else{
+      var n=pl.mode==="task"?3:Math.min(pl.rounds,6);
+      L.push(pl.mode==="task"?"Everyone moves one seat each time the sub-task changes. The first three rotations look like this:":"Everyone moves one seat each round (the AI Agent seat stays put).","");
+      L.push("| Round | Prompt Writer | Critique | Validator / Learner | AI Agent |","| --- | --- | --- | --- | --- |");
+      for(var r=0;r<n;r++){L.push("| "+(r+1)+" | "+h[r%3]+" | "+h[(r+1)%3]+" | "+h[(r+2)%3]+" | "+agentName()+" |")}
+      if(pl.mode!=="task"&&pl.rounds>6)L.push("","The pattern repeats for the remaining rounds.");
+      L.push("");
+    }
+    L.push("## How a round runs","");
+    L.push("1. The Prompt Writer drafts the prompt out loud.");
+    L.push("2. The Critique challenges it before it runs.");
+    L.push("3. The AI Agent runs it and returns the work.");
+    L.push("4. The Validator / Learner checks the output against the definition of done and notes what to reuse.","");
+    L.push("## Our session agreement","");
+    if(checks.length)checks.forEach(function(c){L.push(c)});else L.push("- [Add the checks we agree to]");
+    L.push("");
+    L.push("## After the session","");
+    L.push("- What worked in how we prompted: [  ]");
+    L.push("- What we would change in the brief or the intent: [  ]");
+    L.push("- What a person must still verify before this is used: [  ]");
+    L.push("- Next session goal and who sits where: [  ]","");
+    L.push("---","_Built with the Intent Based Orchestration (IBO) guide: "+SITE+"_");
+    return L.join("\n")+"\n";
+  }
+  function renderPair(){renderSeats();$("mdPair").textContent=buildPair()}
+  all("input,select,textarea",$("pair")).forEach(function(i){i.addEventListener("input",renderPair);i.addEventListener("change",renderPair)});
+  $("resetPair").addEventListener("click",function(){
+    all("input[data-md]",$("pair")).forEach(function(i){i.checked=i.defaultChecked});
+    all("input[type=text]",$("pair")).forEach(function(t){t.value=""});
+    P.time.value="45";P.rot.value="10";renderPair();
+  });
+  wireExport("copyPair","dlPair","copiedPair",buildPair,function(){return "ibo-pair-prompting-"+slug(P.goal.value,"session")+".md"});
+  renderPair();
+})();
+</script>
+</body>
+</html>
